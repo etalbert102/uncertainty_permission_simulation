@@ -12,7 +12,6 @@ from typing import Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 JSON_OUTPUT = ROOT / "docs/FREEZE3_FREEZE4_DIFFERENTIAL_AUDIT.json"
-MARKDOWN_OUTPUT = ROOT / "docs/FREEZE3_FREEZE4_DIFFERENTIAL_AUDIT.md"
 SUITES = (
     ("core", "outputs/confirmatory_v2", "outputs/confirmatory_v3", "CONFIRMATORY-V2", "CONFIRMATORY-V3"),
     (
@@ -240,40 +239,6 @@ def audit_suite(
     }
 
 
-def render_markdown(receipt: Mapping[str, object]) -> str:
-    lines = [
-        "# Freeze 3/Freeze 4 Differential Audit",
-        "",
-        f"Status: **{receipt['status']}**",
-        "",
-        "This audit pairs every stored Freeze 3 and Freeze 4 attempt. It tests behavioral continuity separately from the expected metric-schema, configuration, manifest, and attempt-hash changes.",
-        "",
-        "| Suite | Paired attempts | Cohort mismatches | Event mismatches | Support-receipt mismatches | Blocking mismatches |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
-    ]
-    for suite in receipt["suites"]:
-        counts = suite["comparison_counts"]
-        lines.append(
-            f"| {suite['suite_id']} | {counts.get('paired_attempt_count', 0):,} | "
-            f"{counts.get('cohort_hash_mismatch_count', 0):,} | "
-            f"{counts.get('event_hash_mismatch_count', 0):,} | "
-            f"{counts.get('support_receipt_mismatch_count', 0):,} | "
-            f"{suite['blocking_mismatch_count']:,} |"
-        )
-    lines.extend([
-        "",
-        "## Interpretation",
-        "",
-        "Exact cohort hashes, event hashes, evaluation-bridge receipts, shared valid metrics, held-state bridges, recovery-entry bridges, and stage-coded censoring bridges establish that Freeze 4 changed measurement and reporting rather than generated behavior. Attempt hashes change because the configuration identity, manifest identity, schema version, and stored row fields changed.",
-        "",
-        "`DecisionServiceEffective` and the aggregate censoring rate were removed from primary reporting. Conditional review and gate measures now store raw counts, use null for non-applicability, and are aggregated by ratio of sums. The five decision states and three recovery-entry states are new measurements of unchanged traces.",
-        "",
-        f"Machine receipt: `{JSON_OUTPUT.relative_to(ROOT).as_posix()}`",
-        "",
-    ])
-    return "\n".join(lines)
-
-
 def main() -> None:
     suites = [
         audit_suite(suite_id, ROOT / old, ROOT / new, old_id, new_id)
@@ -290,7 +255,6 @@ def main() -> None:
     }
     receipt = value | {"audit_hash": canonical_hash(value)}
     JSON_OUTPUT.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    MARKDOWN_OUTPUT.write_text(render_markdown(receipt), encoding="utf-8")
     print(json.dumps({
         "status": receipt["status"],
         "audit_hash": receipt["audit_hash"],

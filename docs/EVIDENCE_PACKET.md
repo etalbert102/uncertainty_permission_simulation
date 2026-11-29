@@ -1,8 +1,8 @@
 # Evidence Packet
 
-Status: Freeze 5 reporting-repair package complete; public repository access verified
+Status: complete reproducibility record; public repository access verified
 
-Updated: 2026-11-26
+Updated: 2026-11-29
 
 Study: *From Incomplete Evidence to Automated Action: Robust Permission, Review Capacity, and Robodebt*
 
@@ -22,14 +22,13 @@ Evidence is interpreted in this order:
 
 | Required component | Primary artifact | Status |
 | --- | --- | --- |
-| Reporting-repair contract | [Freeze 5 plan](FREEZE5_REPORTING_REPAIR_PLAN.md) and [execution ledger](EXECUTION_LEDGER.md) | complete |
+| Change record | [Evaluation-specification correction](EVALUATION_SPECIFICATION_CORRECTION.md), [historical attestations](FREEZE_COMMIT_ATTESTATIONS.json), and [execution ledger](EXECUTION_LEDGER.md) | complete |
 | Archived prior freeze | [Freeze 4 manifest](FREEZE_MANIFEST_V4.json) and [attestations](FREEZE_COMMIT_ATTESTATIONS.json) | preserved and verified |
 | Active design freeze | [Freeze 5 manifest](FREEZE_MANIFEST.json) | verified |
 | Core and sensitivity suites | `outputs/confirmatory_v4/`; `outputs/sensitivity_information_latency_v4/` | complete and reconciled |
-| Behavioral continuity | [Freeze 4/5 differential audit](FREEZE4_FREEZE5_DIFFERENTIAL_AUDIT.md) | all 32,400 pairs pass |
+| Behavioral continuity | [Freeze 4/5 machine audit](FREEZE4_FREEZE5_DIFFERENTIAL_AUDIT.json) | all 32,400 pairs pass |
 | Full results | analysis JSON, [Figure 3](figures/figure3_simulation_results.svg), [Table 3 data](tables/table3_simulation_results.json) | synchronized |
 | Manuscript package | [article](ARTICLE_MANUSCRIPT.md), [supplement](ARTICLE_SUPPLEMENTARY_MATERIAL.md), [APA Word copy](Talbert_From_Incomplete_Evidence_to_Automated_Action.docx) | regenerated and inspected |
-| Reporting-repair audit | [Freeze 5 receipt](FREEZE5_MANUSCRIPT_REPAIR_RECEIPT.md) | pass |
 | Repository checks | tests; `scripts/verify_repo.py` | 218 tests and release gate pass |
 
 ## 3. Freeze identity and execution
@@ -109,10 +108,12 @@ From the repository root with the recorded environment installed:
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m uncertainty_permission_simulation.cli verify-freeze docs/FREEZE_MANIFEST.json
-.venv/bin/python scripts/verify_repo.py --through-slice 5
-PYTHONPATH=src .venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python -m uncertainty_permission_simulation.cli run experiments/configs/confirmatory_v1.yaml
+PYTHONPATH=src .venv/bin/python -m uncertainty_permission_simulation.cli reconcile experiments/configs/confirmatory_v1.yaml
+PYTHONPATH=src .venv/bin/python -m uncertainty_permission_simulation.cli analyze experiments/configs/confirmatory_v1.yaml
+.venv/bin/python scripts/verify_repo.py --release
 ```
 
-The canonical run, reconcile, and analyze commands and their outputs are recorded in the Freeze 5 plan and execution ledger. The compact result chain is committed; ignored append-only attempt files are deterministically regenerable from frozen inputs.
+The same `run`, `reconcile`, and `analyze` sequence applies to `experiments/configs/sensitivity_information_latency_v1.yaml`. The compact result chain is committed; ignored append-only attempt files are deterministically regenerable from frozen inputs.
 
-The bounded reporting repair is complete. The repository is public at https://github.com/etalbert102/uncertainty_permission_simulation. Unauthenticated checks of the repository page and raw manuscript source both returned HTTP 200 on 26 November 2026.
+The repository is public at https://github.com/etalbert102/uncertainty_permission_simulation. Unauthenticated checks of the repository page and raw manuscript source both returned HTTP 200 on 26 November 2026.

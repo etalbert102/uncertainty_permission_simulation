@@ -1,6 +1,6 @@
 # Study Plan: Flexible Dynamic Uncertainty-to-Permission Kernel — Robodebt Application
 
-Status: Slices 0–3 complete; Slice 4 active and blocked from freeze only by the recorded freeze-tooling gap; monetary-oracle claims were deliberately excluded and the matched negative-control receipt was closed before freeze; no confirmatory results exist
+Status: Slices 0–6 complete; the active Freeze 5 results and submission package are verified; optional Slice 7 was omitted
 
 Working article title: *From Incomplete Evidence to Automated Action: Robust Permission, Review Capacity, and Robodebt*
 

@@ -1230,7 +1230,7 @@ Date: 2026-11-22
 
 External review correctly identified that the published `unsupported_progression` union does not tell readers whether progression lacked evidentiary support, timely review authorization, or both. Runtime telemetry owns those facts, but Freeze 4 stored rows omit their overlap and exclusive components. The review also identified missing U3 stage accounting and insufficient manuscript disclosure of Freeze 4's post-result origin. Under the repository claim contract, these are metric and supported-conclusion changes and therefore require a new freeze and replay rather than a prose-only patch.
 
-The governing contract is [Freeze 5 Reporting Decomposition and Replay Plan](FREEZE5_REPORTING_REPAIR_PLAN.md). Policies, transitions, scenarios, parameters, seeds, queues, events, and the evaluation specification are forbidden to change. Repository publicity remains outside this repair.
+The governing contract was the Freeze 5 reporting-decomposition and replay plan recorded in repository history. Policies, transitions, scenarios, parameters, seeds, queues, events, and the evaluation specification were forbidden to change. Repository publicity remained outside that repair.
 
 Slice 0 baseline closed with `PLAN_VALID`, `SLICE0_VALID`, 209 passing tests, `release: true`, and active Freeze 4 verification over 84 files at manifest hash `bd330d56273ae7a85aed872b5e1442400b02b1f6b822c1fa6154ae2de5d62c63`. Residual risk is confined to the reporting repair: the new stored partition and stage identities have not yet been implemented or replayed.
 

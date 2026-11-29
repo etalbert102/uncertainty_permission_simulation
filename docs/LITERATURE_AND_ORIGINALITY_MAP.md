@@ -77,7 +77,7 @@ Avoid:
 
 ## Pre-Submission Literature Gate
 
-The pre-freeze search was completed on 2026-11-01 and the final update search on 2026-11-11, both recorded in `docs/LITERATURE_SEARCH_AUDIT.md`:
+The pre-freeze search was completed on 2026-11-01 and repeated on 2026-11-11. The search:
 
 1. ran forward and backward citation review for the core information-order, abstention, human-oversight, public-ADM, burden, contestability, and system-safety anchors;
 2. added work on uncertainty-to-action binding, effective oversight, automation bias, uncertainty communication, and automated-welfare burden;

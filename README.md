@@ -1,92 +1,66 @@
-# Uncertainty-to-Permission Simulation
+# From Incomplete Evidence to Automated Action
 
-This repository develops an invariant-based process-red-team method and a case-neutral finite-cohort dynamic simulation kernel for evidentiary transformation, review capacity, and functional permission. The Australian Robodebt program is its primary source-grounded application, not an engine dependency or a numerical calibration target.
+This repository accompanies Eli Talbert's paper *From Incomplete Evidence to Automated Action: Robust Permission, Review Capacity, and Robodebt*. The paper asks what an automated workflow may do when the evidence supporting a decision becomes less informative.
 
-Its deliverable is a 10,000-word extended research paper building on the completed 1,500-word essay *When Uncertainty Expands Authority: How AI Workflows Can Reduce Scrutiny*. The essay is an upstream claim contract; this repository owns the formalization, documented case application, conducted simulation, results, and extended manuscript.
+The central proposal is **robust permission**: weaker evidence should not newly enable an exact progression action unless independent support for that action survives every admissible refinement. A review gate is protective only when the workflow withholds automatic action, an authorized reviewer can decide in time, and the executing system rechecks support before acting.
 
-The focal mechanism is:
+## Main Findings
 
-> incomplete or aggregate evidence -> unsupported apparent precision -> permission change -> burden and review-capacity interaction -> debt and correction outcomes
+- The documented Robodebt averaging rule fails the study's robust-permission test at the rule level because the same annual income total can correspond to fortnightly patterns that do not support the same debt action.
+- Across 108 designed simulation families, a review queue missed its 14-day window in 4–88% of initiated cases, with a mean of 0.476.
+- A fail-open timeout converted every queue miss into progression. Of all initiated cases, 0.105 had sufficient evidence but lacked timely authorization, while 0.372 lacked both evidence and authorization.
+- Agency-assisted information-first handling reduced unresolved non-progression by 0.594 relative to conservative holding, while adding interaction and agency-work events.
 
-The study asks when aggregate annual income data can become apparently precise fortnightly values, how that representation changes automatic functional permission, and when notice, administrative access, staff review, evidence acquisition, or reassessment provides effective control under realistic workload and timing constraints.
+These quantities describe the declared simulation grid. They are not estimates of historical Robodebt rates, legal validity, monetary correctness, population effects, or overall policy value.
 
-## Status
+## Read the Paper
 
-Slices 0–5 are complete. After two implementation audits, the runtime now binds an external content-addressed evaluation specification, checks its declared coverage argument, compares the exact case-specific action, and stores the specification, certificate, evidence, action, implementation, and result identities in each attempt. Freeze 3 reran the 108-family core and information-latency sensitivity from clean committed inputs: both 16,200-attempt suites reconciled, met their Monte Carlo precision targets at 30 replications, and reproduced every preceding cell summary, paired estimate, precision result, and common-random-number diagnostic exactly. Across the suites, 2,592,000 routing/action comparisons had zero mismatches. Earlier freezes remain preserved and explicitly attested. The study excludes monetary-error claims; its quantitative claims concern permission and modeled process outcomes within the designed parameter space.
+- [Submission manuscript](docs/Talbert_From_Incomplete_Evidence_to_Automated_Action.docx)
+- [Markdown manuscript](docs/ARTICLE_MANUSCRIPT.md)
+- [Optional technical appendix](docs/ARTICLE_SUPPLEMENTARY_MATERIAL.md)
 
-Slice 6 is complete as a submission package. The [integrated manuscript](docs/ARTICLE_MANUSCRIPT.md) combines the author identity, abstract, Sections 1–8, Figures 1–3, Tables 1–3, claim boundaries, data-and-code statement, and references. It retains the five-step procedure and worked example; implementation detail remains in an [optional technical appendix](docs/ARTICLE_SUPPLEMENTARY_MATERIAL.md). The current source count is recorded in the [evidence packet](docs/EVIDENCE_PACKET.md) and [submission-readiness receipt](docs/SUBMISSION_READINESS_RECEIPT.md), which retain traceability. The public repository and manuscript source were verified without authentication on 26 November 2026. No external-reader or formal comprehensibility review is required.
+## Reproduce and Verify
 
-Historical validator compatibility note: the plan is execution-ready, but that does not mean the study is complete. The frozen pre-run README boundary said “no confirmatory run has been generated or inspected” and described a “development-only pilot.” Those statements are retained here only because pre-freeze documentation validators match their exact text; they are superseded by the completed Slice 5 status above. The pilot remains excluded from confirmatory evidence.
+Create the development environment from the repository root:
 
-The Slice 1/2 smoke and validation artifacts remain implementation QA, not a substantive, empirical, or historical result. Slice 3 pilot aggregates are design diagnostics only and may not be cited as confirmatory findings.
-
-The canonical execution plan is [docs/STUDY_PLAN.md](docs/STUDY_PLAN.md).
-
-The claim-driven drafting blueprint is [docs/ARTICLE_OUTLINE.md](docs/ARTICLE_OUTLINE.md).
-
-The draft fixed-output compatibility specification is [docs/PRECURSOR_FIDELITY_FIXTURE.md](docs/PRECURSOR_FIDELITY_FIXTURE.md). It defines the representation-preservation comparison and its no-change falsifier. Slice 1 implements it with stored expected-versus-observed receipts; it is not yet part of a confirmatory freeze.
-
-The formal specification is [docs/FORMAL_MODEL.md](docs/FORMAL_MODEL.md). It defines constructive refinement modes, an independently owned evaluation specification, evidentiary fidelity, finite and symbolic action sets, event-state support reevaluation, separate truth/completeness diagnostics, operational review, horizon-aware F0–F5, and the three headline propositions. Its executable contracts and the external period-evidence evaluation specification are included in active `UPS-CONFIRMATORY-FREEZE@3` and tested against both complete suites.
-
-The draft practitioner method is [docs/PROCESS_RED_TEAM_PROTOCOL.md](docs/PROCESS_RED_TEAM_PROTOCOL.md). It defines document-audit, bounded-trace, and dynamic-simulation application levels; a five-step intake and diagnostic workflow; mandatory escalation; and a non-composite report profile. [docs/P0_PROCEDURE_REVIEW_PACKET.md](docs/P0_PROCEDURE_REVIEW_PACKET.md), [docs/ROBODEBT_WORKED_TRACE_REVIEW_PACKET.md](docs/ROBODEBT_WORKED_TRACE_REVIEW_PACKET.md), and [docs/TRANSFER_CANARY.md](docs/TRANSFER_CANARY.md) remain internal examples with separate reference profiles. They support fixture consistency and optional author editing, not a required comprehensibility study. [docs/PROCEDURE_COMPREHENSIBILITY_REVIEW.md](docs/PROCEDURE_COMPREHENSIBILITY_REVIEW.md) is retained only as optional editorial notes.
-
-The machine-readable schema inventory is [data/model/schema_manifest_v1.yaml](data/model/schema_manifest_v1.yaml). Slice 1 generates a closed Pydantic payload-model inventory from it and enforces record envelopes, schema identity, source basis, provenance, canonical hashing, recursive reference closure, cycle rejection, and a complete reference-target role matrix with explicit polymorphic exemptions. Executable rules are checked against a static 16-implementation callable registry, exact parameter and role signatures, and immutable code-artifact hashes. The deterministic CLI emits a closed 726-record event/state/assessment bundle with nine nonempty representation-to-field edges, a reference-target receipt, and stored expected-versus-actual receipts for the isomorphic-vocabulary canary, non-isomorphic-topology canary, and R-OCI-Early adapter compilation.
-
-The [configuration compilation contract](docs/CONFIGURATION_COMPILATION.md) fixes the case-neutral boundary: immutable source fixture, application mapping, process capability profile, active policy profile, independent evaluation specification, stylized overlay, and complete parameter-binding receipts compile into the only configuration the simulator may execute.
-
-Slice 2 validation inputs are frozen in [the analytical/reference configuration](experiments/configs/slice2_validation_v1.yaml) and [the application-equivalence configuration](experiments/configs/application_validation_v1.yaml). The inspectable expected-versus-observed receipt is [data/golden_traces/slice2_stochastic_validation_v1.json](data/golden_traces/slice2_stochastic_validation_v1.json).
-
-The Robodebt source packet is indexed in [data/sources/robodebt/source_manifest.yaml](data/sources/robodebt/source_manifest.yaml), with separate [early](data/sources/robodebt/r_oci_early.yaml) and [enhanced](data/sources/robodebt/r_oci_enhanced.yaml) application profiles. [docs/ROBODEBT_CASE_STUDY.md](docs/ROBODEBT_CASE_STUDY.md) renders the dated process maps, formal crosswalk, three-axis claim rule, parameter provenance, and limitations. These artifacts ground structure; they do not reconstruct historical rates, supply silent defaults for unsupported quantities, decide legality, or define kernel behavior.
-
-Slice 0 control artifacts include the [literature and originality map](docs/LITERATURE_AND_ORIGINALITY_MAP.md), [continuity and claim-boundary control](docs/CONTINUITY_AND_CLAIM_BOUNDARY.md), [preregistration skeleton](docs/PREREGISTRATION.md), and [prespecified worked-trace rule](docs/WORKED_TRACE_SELECTION.md). The [plan completion receipt](docs/PLAN_COMPLETION_RECEIPT.md) records why the design is ready to execute without implying that the research has been conducted. The execution and external-dependency status is recorded in [docs/EXECUTION_LEDGER.md](docs/EXECUTION_LEDGER.md) and [docs/DEFERRED.md](docs/DEFERRED.md).
-
-## Intended Contribution
-
-The repository will support:
-
-- a compatible-state information order with conclusion-valid constructive refinement coverage, evidentiary-fidelity condition, and independently supported robust-permission invariant;
-- explicit separation of formal authority, functional permission, and operational action;
-- explicit separation of observed, imputed, missing, and disputed evidence;
-- a direct precursor-fidelity fixture that holds the uncertain model output and process inputs fixed while varying only whether the interface preserves alternatives or emits the broad fallback;
-- explicit separation of the base vulnerability, process-red-team susceptibility, and adversarial exploitability conditions;
-- a finite-cohort discrete-event model of notice, endogenous engagement, evidence retrieval, staff review, debt action, recovery, and reassessment;
-- a closed case-neutral configuration boundary separating kernel behavior, formal evaluation, process profiles, policy profiles, source-grounded application adapters, and stylized scenario overlays;
-- deterministic configuration compilation that rejects raw narrative execution, documented-value overwrite, unsupported historical defaults, duplicate parameter owners, and unresolved runtime slots;
-- early and enhanced OCI historical validation profiles;
-- five paired counterfactual profiles, including fail-closed and fail-open review;
-- explicit separation of evidentiary support, simulated operational outcomes, and source-attributed legal validity;
-- authoritative Robodebt process grounding with dated, documented-versus-stylized provenance;
-- negative controls, confirmatory freezing, and reproducible Monte Carlo analysis;
-- a pre-result-frozen five-step protocol with `pass`, `fail`, `unassessable`, and `not_applicable` outputs, exercised on a fixed Robodebt trace and transfer canary without making a formal usability or reproducible-classification claim; and
-- an evidence packet and complete 10,000-word research article reporting executed results.
-
-The simulation evaluates declared counterfactual systems. Canonical synthetic profiles establish the mechanism; Robodebt establishes structural relevance through a thin source-grounded adapter. The study does not numerically reconstruct Robodebt, estimate unreported historical quantities, independently determine legality, or establish equivalence to current AI systems. Its emerging-technology contribution is the transferable formal invariant and process-red-team method.
-
-## Repository Boundary
-
-This is intentionally separate from `decision_space_harness`. It does not share that repository's task registries, protocols, or historical outputs.
-
-Canonical terminology and motivating research remain in the sibling `decision_space_writing` repository. Historical and process claims are owned by the authoritative source manifest in `data/sources/robodebt/`.
-
-The completed precursor essay remains in `../in_progress/uncertainty_expands_authority/when-uncertainty-expands-authority-final-revision.md` and is not edited from this repository.
-
-## Planned Layout
-
-```text
-data/
-  model/             Formal and process specifications
-  sources/robodebt/  Source manifest and citation-level notes
-  scenarios/         Pilot and frozen scenario families
-  golden_traces/     Hand-inspected event traces
-docs/                Plan, case study, preregistration, ledger, and evidence packet
-experiments/configs/ Smoke, pilot, confirmatory, and sensitivity configs
-outputs/             Generated run artifacts; ignored except for the placeholder
-scripts/             Repository and freeze verification
-reporting/           Post-freeze article rendering utilities
-src/uncertainty_permission_simulation/
-tests/
+```bash
+python3 -m venv .venv
+./.venv/bin/python -m pip install -e '.[dev]'
 ```
 
-## Next Step
+Verify the active freeze, stored runs, analyses, and test suite:
 
-Slice 5 execution and analysis are complete. Slice 6 owns the evidence packet and article. Preserve the immutable freeze, shared-draw, typed-causal-reference, exact-boundary, compiled-provenance, negative-control, and completed Slice 1–5 contracts. No formal comprehensibility review is required for Slice 6; ordinary author editing remains subject to the post-freeze semantic-change rule.
+```bash
+PYTHONPATH=src ./.venv/bin/python -m uncertainty_permission_simulation.cli verify-freeze docs/FREEZE_MANIFEST.json
+./.venv/bin/python scripts/verify_repo.py --release
+```
+
+The second command verifies the plan and source contracts, active and historical freezes, confirmatory and sensitivity result chains, negative controls, and all automated tests. Existing append-only run outputs are checked rather than regenerated.
+
+## Evidence and Method
+
+- [Evidence packet](docs/EVIDENCE_PACKET.md): claim boundaries, freeze identities, run hashes, headline results, and reproduction commands.
+- [Formal model](docs/FORMAL_MODEL.md): evidence refinement, robust permission, review, contestability, and restoration.
+- [Process red-team protocol](docs/PROCESS_RED_TEAM_PROTOCOL.md): the five-step diagnostic and its application levels.
+- [Robodebt application](docs/ROBODEBT_CASE_STUDY.md): dated process mapping, source crosswalk, and inference limits.
+- [Design freeze](docs/PREREGISTRATION.md): policies, scenarios, estimands, controls, and analysis rules fixed before the relevant runs.
+- [Source manifest](data/sources/robodebt/source_manifest.yaml): citation-level ownership of historical and legal claims.
+
+The simulation kernel is case-neutral. Robodebt supplies a documented application adapter; it does not define engine behavior or provide unsupported historical parameter values. Synthetic scenario overlays own the numerical assumptions absent from the historical record.
+
+## Repository Structure
+
+```text
+data/                 Source profiles, model contracts, and validation traces
+docs/                 Manuscript, specifications, evidence, and freeze records
+experiments/          Confirmatory and sensitivity configurations
+outputs/              Reconciled run indices and analysis receipts
+reporting/            Deterministic exhibit builders and Word export
+scripts/              Plan, source, freeze, and release verification
+src/                  Simulation and formal-evaluation implementation
+tests/                Unit and integration tests
+```
+
+## Frozen Design Record
+
+The planning validators preserve several pre-execution statements as historical freeze assertions: “the plan is execution-ready” does not mean the study is complete; “no confirmatory run has been generated or inspected”; and “development-only pilot.” The research and submission package are now complete. Smoke and pilot artifacts remain implementation QA, not a substantive, empirical, or historical result.
