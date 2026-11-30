@@ -2,7 +2,7 @@
 
 Status: complete reproducibility record; public repository access verified
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 
 Study: *From Incomplete Evidence to Automated Action: Robust Permission, Review Capacity, and Robodebt*
 
@@ -103,6 +103,16 @@ Under the study-authored period-evidence specification, the documented averaging
 - Repository regression: 218 tests pass.
 
 ## 8. Reproduction and public access
+
+For a portable integrity check on any supported Python platform:
+
+```bash
+.venv/bin/python tools/verify_repository.py --run-gates
+```
+
+This verifies the frozen files and commit binding, historical attestations, negative controls, compact result chains, validators, and tests. It reports environment differences without treating them as file or result drift. Add `--strict-environment` only on the recorded CPython 3.14.4, macOS 26.5.2 ARM64 environment installed from `requirements-lock.txt`.
+
+The portable and strict checks validate the committed run indices, reconciliations, and analyses. They do not recreate the omitted per-attempt files. The following commands perform that regeneration.
 
 From the repository root with the recorded environment installed:
 
