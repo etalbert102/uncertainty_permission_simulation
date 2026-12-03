@@ -45,8 +45,8 @@ FIGURE_ALTS = {
         "profiles in the Robodebt application."
     ),
     "figure3_simulation_results.svg": (
-        "Three-panel simulation summary showing fail-closed load response, paired "
-        "fail-open versus fail-closed differences, and information-first tradeoffs."
+        "Three-panel simulation summary showing review timing by load, U0 and U3 "
+        "decision states, and sequential U3 evidence and review stages."
     ),
 }
 
@@ -340,12 +340,12 @@ def configure_section(section, kind: str):
         content_width = 6.5
         header_distance = 0.5
     elif kind == "figure":
-        section.orientation = WD_ORIENT.PORTRAIT
-        section.page_width = Inches(8.5)
-        section.page_height = Inches(11)
-        margins = 0.75
-        content_width = 7.0
-        header_distance = 0.35
+        section.orientation = WD_ORIENT.LANDSCAPE
+        section.page_width = Inches(11)
+        section.page_height = Inches(8.5)
+        margins = 0.5
+        content_width = 10.0
+        header_distance = 0.25
     elif kind == "table3":
         section.orientation = WD_ORIENT.LANDSCAPE
         section.page_width = Inches(11)
@@ -532,10 +532,8 @@ def make_figure_png(svg_path: Path, out_dir: Path):
 
 def add_figure(doc: Document, svg_path: Path, temp_dir: Path):
     png, aspect = make_figure_png(svg_path, temp_dir)
-    max_width = 6.5
-    max_height = (
-        6.1 if svg_path.name == "figure2_robodebt_process_profiles.svg" else 7.0
-    )
+    max_width = 9.5
+    max_height = 5.3
     width = min(max_width, max_height * aspect)
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -605,6 +603,7 @@ def export(source: Path, output: Path):
     in_references = False
     pending_exhibit_title = False
     current_figure = False
+    figure_section_started = False
     current_table_number = None
     table3_section_started = False
 
@@ -643,6 +642,9 @@ def export(source: Path, output: Path):
                 continue
 
             if stripped.startswith("**Figure "):
+                if not figure_section_started:
+                    new_section(doc, "figure")
+                    figure_section_started = True
                 current_figure = True
                 pending_exhibit_title = True
                 paragraph = doc.add_paragraph(style="APA Exhibit Label")
@@ -697,6 +699,9 @@ def export(source: Path, output: Path):
                 add_markdown_runs(paragraph, stripped, size=9)
                 if current_figure:
                     current_figure = False
+                    if figure_section_started:
+                        new_section(doc, "apa")
+                        figure_section_started = False
                 if current_table_number == 3 and table3_section_started:
                     new_section(doc, "apa")
                     table3_section_started = False

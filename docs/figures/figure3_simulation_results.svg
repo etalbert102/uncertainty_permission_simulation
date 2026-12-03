@@ -1,93 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1320" viewBox="0 0 1000 1320" role="img">
-<rect width="1000" height="1320" fill="white"/>
-<text x="45.0" y="43.0" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#17212B">Figure 3. Timeout activation, decision states, and information stages</text>
-<text x="45.0" y="72.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#59636E">Frozen core simulation; 108 designed families</text>
-<rect x="45" y="95.0" width="910" height="340.0" rx="10" fill="#F8FAFC" stroke="#D8DEE6"/>
-<text x="70.0" y="131.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212B">A  Review timing by load</text>
-<text x="70.0" y="157.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">U2C; timeout per initiated case and timely completion per review request</text>
-<line x1="135.0" y1="365.0" x2="920.0" y2="365.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="123.0" y="370.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">0.00</text>
-<line x1="135.0" y1="325.0" x2="920.0" y2="325.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="123.0" y="330.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">0.25</text>
-<line x1="135.0" y1="285.0" x2="920.0" y2="285.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="123.0" y="290.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">0.50</text>
-<line x1="135.0" y1="245.0" x2="920.0" y2="245.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="123.0" y="250.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">0.75</text>
-<line x1="135.0" y1="205.0" x2="920.0" y2="205.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="123.0" y="210.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">1.00</text>
-<line x1="135.0" y1="205.0" x2="135.0" y2="365.0" stroke="#17212B" stroke-width="1.5"/>
-<line x1="135.0" y1="365.0" x2="920.0" y2="365.0" stroke="#17212B" stroke-width="1.5"/>
-<text x="135.0" y="390.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17212B">0.6</text>
-<text x="527.5" y="390.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17212B">0.95</text>
-<text x="920.0" y="390.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#17212B">1.2</text>
-<polyline points="135.0,342.1 527.5,285.4 920.0,239.0" fill="none" stroke="#C56A11" stroke-width="3"/>
-<circle cx="135.0" cy="342.1" r="5" fill="#C56A11"/>
-<circle cx="527.5" cy="285.4" r="5" fill="#C56A11"/>
-<circle cx="920.0" cy="239.0" r="5" fill="#C56A11"/>
-<text x="650.0" y="175.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#C56A11">Timeout activation</text>
-<polyline points="135.0,227.9 527.5,284.6 920.0,331.0" fill="none" stroke="#2563A6" stroke-width="3"/>
-<circle cx="135.0" cy="227.9" r="5" fill="#2563A6"/>
-<circle cx="527.5" cy="284.6" r="5" fill="#2563A6"/>
-<circle cx="920.0" cy="331.0" r="5" fill="#2563A6"/>
-<text x="650.0" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#2563A6">Timely review | request</text>
-<rect x="45" y="460.0" width="910" height="330.0" rx="10" fill="#F8FAFC" stroke="#D8DEE6"/>
-<text x="70.0" y="496.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212B">B  Decision state at cutoff</text>
-<text x="70.0" y="522.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Unweighted designed-family means; each policy bar sums to 1</text>
-<text x="90.0" y="607.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#17212B">U0</text>
-<rect x="190.0" y="585.0" width="164.1" height="32" fill="#2E7D5B"/>
-<rect x="354.1" y="585.0" width="0.0" height="32" fill="#B3382C"/>
-<rect x="354.1" y="585.0" width="0.0" height="32" fill="#7252A3"/>
-<rect x="354.1" y="585.0" width="535.9" height="32" fill="#C56A11"/>
-<rect x="890.0" y="585.0" width="0.0" height="32" fill="#59636E"/>
-<text x="90.0" y="687.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#17212B">U3</text>
-<rect x="190.0" y="665.0" width="580.1" height="32" fill="#2E7D5B"/>
-<rect x="770.1" y="665.0" width="0.0" height="32" fill="#B3382C"/>
-<rect x="770.1" y="665.0" width="113.7" height="32" fill="#7252A3"/>
-<rect x="883.8" y="665.0" width="6.2" height="32" fill="#C56A11"/>
-<rect x="890.0" y="665.0" width="0.0" height="32" fill="#59636E"/>
-<rect x="95.0" y="723.0" width="14" height="14" fill="#2E7D5B"/>
-<text x="116.0" y="735.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#17212B">Supported progression</text>
-<rect x="385.0" y="723.0" width="14" height="14" fill="#B3382C"/>
-<text x="406.0" y="735.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#17212B">Unsupported progression</text>
-<rect x="675.0" y="723.0" width="14" height="14" fill="#7252A3"/>
-<text x="696.0" y="735.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#17212B">Evidence requested</text>
-<rect x="95.0" y="747.0" width="14" height="14" fill="#C56A11"/>
-<text x="116.0" y="759.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#17212B">Held</text>
-<rect x="385.0" y="747.0" width="14" height="14" fill="#59636E"/>
-<text x="406.0" y="759.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#17212B">Pre-action open</text>
-<rect x="45" y="815.0" width="910" height="390.0" rx="10" fill="#F8FAFC" stroke="#D8DEE6"/>
-<text x="70.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#17212B">C  U3 evidence and review stages</text>
-<text x="70.0" y="877.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Sequential rates per initiated case; bars are not additive effects</text>
-<line x1="255.0" y1="1145.0" x2="920.0" y2="1145.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="243.0" y="1150.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">0.00</text>
-<line x1="255.0" y1="1090.0" x2="920.0" y2="1090.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="243.0" y="1095.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">0.25</text>
-<line x1="255.0" y1="1035.0" x2="920.0" y2="1035.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="243.0" y="1040.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">0.50</text>
-<line x1="255.0" y1="980.0" x2="920.0" y2="980.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="243.0" y="985.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">0.75</text>
-<line x1="255.0" y1="925.0" x2="920.0" y2="925.0" stroke="#D8DEE6" stroke-width="1.0"/>
-<text x="243.0" y="930.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#59636E">1.00</text>
-<line x1="255.0" y1="925.0" x2="255.0" y2="1145.0" stroke="#17212B" stroke-width="1.5"/>
-<line x1="255.0" y1="1145.0" x2="920.0" y2="1145.0" stroke="#17212B" stroke-width="1.5"/>
-<rect x="237.0" y="1018.9" width="36" height="126.1" fill="#7252A3" opacity="0.82"/>
-<text x="255.0" y="1008.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#17212B">0.573</text>
-<text x="255.0" y="1169.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#59636E">Response support</text>
-<rect x="370.0" y="1051.1" width="36" height="93.9" fill="#7252A3" opacity="0.82"/>
-<text x="388.0" y="1041.1" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#17212B">0.427</text>
-<text x="388.0" y="1169.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#59636E">Retrieval request</text>
-<rect x="503.0" y="1088.8" width="36" height="56.2" fill="#7252A3" opacity="0.82"/>
-<text x="521.0" y="1078.8" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#17212B">0.256</text>
-<text x="521.0" y="1169.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#59636E">Retrieved support</text>
-<rect x="636.0" y="1107.3" width="36" height="37.7" fill="#7252A3" opacity="0.82"/>
-<text x="654.0" y="1097.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#17212B">0.171</text>
-<text x="654.0" y="1169.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#59636E">Review entry</text>
-<rect x="769.0" y="1109.3" width="36" height="35.7" fill="#7252A3" opacity="0.82"/>
-<text x="787.0" y="1099.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#17212B">0.162</text>
-<text x="787.0" y="1169.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#59636E">Evidence request</text>
-<rect x="902.0" y="1143.1" width="36" height="1.9" fill="#7252A3" opacity="0.82"/>
-<text x="920.0" y="1133.1" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#17212B">0.009</text>
-<text x="920.0" y="1169.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="middle" fill="#59636E">Held</text>
-<text x="45.0" y="1240.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#17212B">Rates describe the declared model and designed grid, not historical Robodebt frequencies.</text>
-<text x="45.0" y="1267.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Panel C follows one bundled sequence; its stage rates do not identify component-causal effects.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">Timeout activation, decision states, and information stages</title>
+<desc id="desc">Three side-by-side panels show review timing by load, the U0 and U3 decision-state partitions, and sequential U3 evidence and review stages.</desc>
+<rect width="1200" height="700" fill="white"/>
+<rect x="20.0" y="20" width="380" height="660" rx="10" fill="#F8FAFC" stroke="#D8DEE6"/>
+<rect x="410.0" y="20" width="380" height="660" rx="10" fill="#F8FAFC" stroke="#D8DEE6"/>
+<rect x="800.0" y="20" width="380" height="660" rx="10" fill="#F8FAFC" stroke="#D8DEE6"/>
+<text x="45.0" y="56.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#17212B">A  Review timing by load</text>
+<text x="45.0" y="82.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">U2C timeout per case; timely review</text>
+<text x="45.0" y="102.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">conditional on a review request</text>
+<line x1="75.0" y1="127.0" x2="115.0" y2="127.0" stroke="#C56A11" stroke-width="3.0"/>
+<circle cx="95.0" cy="127" r="5" fill="#C56A11"/>
+<text x="125.0" y="132.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#C56A11">Timeout activation</text>
+<line x1="75.0" y1="154" x2="115.0" y2="154" stroke="#2563A6" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="90.0" y="149" width="10" height="10" fill="#2563A6"/>
+<text x="125.0" y="159.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#2563A6">Timely review | request</text>
+<line x1="82.0" y1="505.0" x2="370.0" y2="505.0" stroke="#D8DEE6" stroke-width="1.0"/>
+<text x="70.0" y="510.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#59636E">0.00</text>
+<line x1="82.0" y1="427.5" x2="370.0" y2="427.5" stroke="#D8DEE6" stroke-width="1.0"/>
+<text x="70.0" y="432.5" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#59636E">0.25</text>
+<line x1="82.0" y1="350.0" x2="370.0" y2="350.0" stroke="#D8DEE6" stroke-width="1.0"/>
+<text x="70.0" y="355.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#59636E">0.50</text>
+<line x1="82.0" y1="272.5" x2="370.0" y2="272.5" stroke="#D8DEE6" stroke-width="1.0"/>
+<text x="70.0" y="277.5" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#59636E">0.75</text>
+<line x1="82.0" y1="195.0" x2="370.0" y2="195.0" stroke="#D8DEE6" stroke-width="1.0"/>
+<text x="70.0" y="200.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#59636E">1.00</text>
+<line x1="82.0" y1="195.0" x2="82.0" y2="505.0" stroke="#17212B" stroke-width="1.5"/>
+<line x1="82.0" y1="505.0" x2="370.0" y2="505.0" stroke="#17212B" stroke-width="1.5"/>
+<text x="82.0" y="533.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17212B">0.6</text>
+<text x="226.0" y="533.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17212B">0.95</text>
+<text x="370.0" y="533.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17212B">1.2</text>
+<polyline points="82.0,460.6 226.0,350.7 370.0,260.8" fill="none" stroke="#C56A11" stroke-width="3"/>
+<circle cx="82.0" cy="460.6" r="5" fill="#C56A11"/>
+<circle cx="226.0" cy="350.7" r="5" fill="#C56A11"/>
+<circle cx="370.0" cy="260.8" r="5" fill="#C56A11"/>
+<polyline points="82.0,239.4 226.0,349.3 370.0,439.2" fill="none" stroke="#2563A6" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="77.0" y="234.4" width="10" height="10" fill="#2563A6"/>
+<rect x="221.0" y="344.3" width="10" height="10" fill="#2563A6"/>
+<rect x="365.0" y="434.2" width="10" height="10" fill="#2563A6"/>
+<text x="45.0" y="625.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Frozen core simulation; 108 designed families</text>
+<text x="435.0" y="56.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#17212B">B  Decision state at cutoff</text>
+<text x="435.0" y="82.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Unweighted designed-family means</text>
+<text x="435.0" y="102.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Each policy bar sums to 1</text>
+<text x="435.0" y="175.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#17212B">U0</text>
+<rect x="475.0" y="145.0" width="65.6" height="45" fill="#2E7D5B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="507.8" y="174.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#FFFFFF">S</text>
+<rect x="540.6" y="145.0" width="0.0" height="45" fill="#B3382C" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="540.6" y="145.0" width="0.0" height="45" fill="#7252A3" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="540.6" y="145.0" width="214.4" height="45" fill="#C56A11" stroke="#FFFFFF" stroke-width="1"/>
+<text x="647.8" y="174.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#FFFFFF">H</text>
+<rect x="755.0" y="145.0" width="0.0" height="45" fill="#59636E" stroke="#FFFFFF" stroke-width="1"/>
+<text x="475.0" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">S 0.234  |  H 0.766</text>
+<text x="435.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#17212B">U3</text>
+<rect x="475.0" y="270.0" width="232.1" height="45" fill="#2E7D5B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="591.0" y="299.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#FFFFFF">S</text>
+<rect x="707.1" y="270.0" width="0.0" height="45" fill="#B3382C" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="707.1" y="270.0" width="45.5" height="45" fill="#7252A3" stroke="#FFFFFF" stroke-width="1"/>
+<text x="729.8" y="299.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#FFFFFF">E</text>
+<rect x="752.5" y="270.0" width="2.5" height="45" fill="#C56A11" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="755.0" y="270.0" width="0.0" height="45" fill="#59636E" stroke="#FFFFFF" stroke-width="1"/>
+<text x="475.0" y="340.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">S 0.829  |  E 0.162  |  H 0.009</text>
+<rect x="440.0" y="415.0" width="18" height="18" fill="#2E7D5B"/>
+<text x="468.0" y="430.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">S  Supported progression</text>
+<rect x="440.0" y="457.0" width="18" height="18" fill="#B3382C"/>
+<text x="468.0" y="472.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">U  Unsupported progression</text>
+<rect x="440.0" y="499.0" width="18" height="18" fill="#7252A3"/>
+<text x="468.0" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">E  Evidence requested</text>
+<rect x="440.0" y="541.0" width="18" height="18" fill="#C56A11"/>
+<text x="468.0" y="556.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">H  Held</text>
+<rect x="440.0" y="583.0" width="18" height="18" fill="#59636E"/>
+<text x="468.0" y="598.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">O  Pre-action open</text>
+<text x="825.0" y="56.0" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#17212B">C  U3 evidence and review stages</text>
+<text x="825.0" y="82.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Sequential rates per initiated case</text>
+<text x="825.0" y="102.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Bars are not additive effects</text>
+<text x="955.0" y="127.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#59636E">0</text>
+<text x="1125.0" y="127.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#59636E">0.60</text>
+<line x1="955.0" y1="135.0" x2="1125.0" y2="135.0" stroke="#D8DEE6" stroke-width="1.0"/>
+<text x="825.0" y="173.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">Response support</text>
+<rect x="955.0" y="155.0" width="162.4" height="24" fill="#7252A3" opacity="0.86"/>
+<text x="1165.0" y="173.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#17212B">0.573</text>
+<text x="825.0" y="249.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">Retrieval request</text>
+<rect x="955.0" y="231.0" width="120.9" height="24" fill="#7252A3" opacity="0.86"/>
+<text x="1165.0" y="249.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#17212B">0.427</text>
+<text x="825.0" y="325.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">Retrieved support</text>
+<rect x="955.0" y="307.0" width="72.4" height="24" fill="#7252A3" opacity="0.86"/>
+<text x="1165.0" y="325.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#17212B">0.256</text>
+<text x="825.0" y="401.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">Review entry</text>
+<rect x="955.0" y="383.0" width="48.5" height="24" fill="#7252A3" opacity="0.86"/>
+<text x="1165.0" y="401.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#17212B">0.171</text>
+<text x="825.0" y="477.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">Evidence request</text>
+<rect x="955.0" y="459.0" width="46.0" height="24" fill="#7252A3" opacity="0.86"/>
+<text x="1165.0" y="477.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#17212B">0.162</text>
+<text x="825.0" y="553.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#17212B">Held</text>
+<rect x="955.0" y="535.0" width="2.5" height="24" fill="#7252A3" opacity="0.86"/>
+<text x="1165.0" y="553.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#17212B">0.009</text>
+<text x="825.0" y="640.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#59636E">Stage accounting follows one bundled sequence.</text>
 </svg>

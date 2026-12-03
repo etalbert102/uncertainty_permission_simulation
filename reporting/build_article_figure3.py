@@ -144,45 +144,58 @@ def _line(x1: float, y1: float, x2: float, y2: float, *, color: str, width: floa
     )
 
 
-def _panel(parts: list[str], y: float, title: str, subtitle: str, height: float) -> None:
-    parts.append(
-        f'<rect x="45" y="{y:.1f}" width="910" height="{height:.1f}" rx="10" '
-        f'fill="{COLORS["panel"]}" stroke="{COLORS["grid"]}"/>'
-    )
-    parts.append(_text(70, y + 36, title, size=22, weight=700))
-    parts.append(_text(70, y + 62, subtitle, size=15, fill=COLORS["gray"]))
-
-
 def _axis(parts: list[str], *, left: float, right: float, top: float, bottom: float) -> None:
     for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
         y = bottom - tick * (bottom - top)
         parts.append(_line(left, y, right, y, color=COLORS["grid"]))
-        parts.append(_text(left - 12, y + 5, f"{tick:.2f}", size=13, anchor="end", fill=COLORS["gray"]))
+        parts.append(_text(left - 12, y + 5, f"{tick:.2f}", size=15, anchor="end", fill=COLORS["gray"]))
     parts.append(_line(left, top, left, bottom, color=COLORS["ink"], width=1.5))
     parts.append(_line(left, bottom, right, bottom, color=COLORS["ink"], width=1.5))
 
 
 def build_svg(receipt: dict[str, object], *, development: bool = False) -> str:
     payload = build_payload(receipt)
-    boundary = "Development-only reporting rehearsal" if development else "Frozen core simulation"
+    boundary = "Development rehearsal" if development else "Frozen core simulation"
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1320" viewBox="0 0 1000 1320" role="img">',
-        '<rect width="1000" height="1320" fill="white"/>',
-        _text(45, 43, "Figure 3. Timeout activation, decision states, and information stages", size=25, weight=700),
-        _text(45, 72, f"{boundary}; {payload['family_count']} designed families", size=17, fill=COLORS["gray"]),
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">',
+        '<title id="title">Timeout activation, decision states, and information stages</title>',
+        '<desc id="desc">Three side-by-side panels show review timing by load, the U0 and U3 decision-state partitions, and sequential U3 evidence and review stages.</desc>',
+        '<rect width="1200" height="700" fill="white"/>',
     ]
 
-    _panel(parts, 95, "A  Review timing by load", "U2C; timeout per initiated case and timely completion per review request", 340)
-    left, right, top, bottom = 135.0, 920.0, 205.0, 365.0
+    panel_xs = (20.0, 410.0, 800.0)
+    for x in panel_xs:
+        parts.append(
+            f'<rect x="{x:.1f}" y="20" width="380" height="660" rx="10" '
+            f'fill="{COLORS["panel"]}" stroke="{COLORS["grid"]}"/>'
+        )
+
+    # Panel A: different line styles and marker shapes preserve meaning without color.
+    ax = panel_xs[0]
+    parts.append(_text(ax + 25, 56, "A  Review timing by load", size=21, weight=700))
+    parts.append(_text(ax + 25, 82, "U2C timeout per case; timely review", size=15, fill=COLORS["gray"]))
+    parts.append(_text(ax + 25, 102, "conditional on a review request", size=15, fill=COLORS["gray"]))
+    parts.append(_line(ax + 55, 127, ax + 95, 127, color=COLORS["orange"], width=3))
+    parts.append(f'<circle cx="{ax + 75:.1f}" cy="127" r="5" fill="{COLORS["orange"]}"/>')
+    parts.append(_text(ax + 105, 132, "Timeout activation", size=15, fill=COLORS["orange"]))
+    parts.append(
+        f'<line x1="{ax + 55:.1f}" y1="154" x2="{ax + 95:.1f}" y2="154" '
+        f'stroke="{COLORS["blue"]}" stroke-width="3" stroke-dasharray="8 5"/>'
+    )
+    parts.append(f'<rect x="{ax + 70:.1f}" y="149" width="10" height="10" fill="{COLORS["blue"]}"/>')
+    parts.append(_text(ax + 105, 159, "Timely review | request", size=15, fill=COLORS["blue"]))
+
+    left, right, top, bottom = ax + 62, ax + 350, 195.0, 505.0
     _axis(parts, left=left, right=right, top=top, bottom=bottom)
     loads = list(payload["panel_a"])
     for index, item in enumerate(loads):
         x = left + index * (right - left) / max(1, len(loads) - 1)
-        parts.append(_text(x, bottom + 25, str(item["load"]), size=14, anchor="middle"))
-    for label, field, color in (
-        ("Timeout activation", "timeout_activation_rate", COLORS["orange"]),
-        ("Timely review | request", "conditional_timely_review_rate", COLORS["blue"]),
-    ):
+        parts.append(_text(x, bottom + 28, str(item["load"]), size=16, anchor="middle"))
+    series = (
+        ("timeout_activation_rate", COLORS["orange"], False),
+        ("conditional_timely_review_rate", COLORS["blue"], True),
+    )
+    for field, color, dashed in series:
         points = []
         for index, item in enumerate(loads):
             value = item[field]
@@ -191,67 +204,98 @@ def build_svg(receipt: dict[str, object], *, development: bool = False) -> str:
             x = left + index * (right - left) / max(1, len(loads) - 1)
             y = bottom - float(value) * (bottom - top)
             points.append((x, y))
-        parts.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in points)}" fill="none" stroke="{color}" stroke-width="3"/>')
+        dash = ' stroke-dasharray="8 5"' if dashed else ""
+        parts.append(
+            f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in points)}" '
+            f'fill="none" stroke="{color}" stroke-width="3"{dash}/>'
+        )
         for x, y in points:
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{color}"/>')
-        legend_y = 175 if field == "timeout_activation_rate" else 195
-        parts.append(_text(650, legend_y, label, size=14, fill=color))
+            if dashed:
+                parts.append(f'<rect x="{x - 5:.1f}" y="{y - 5:.1f}" width="10" height="10" fill="{color}"/>')
+            else:
+                parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{color}"/>')
+    parts.append(_text(ax + 25, 625, f"{boundary}; {payload['family_count']} designed families", size=15, fill=COLORS["gray"]))
 
-    _panel(parts, 460, "B  Decision state at cutoff", "Unweighted designed-family means; each policy bar sums to 1", 330)
+    # Panel B: direct annotations make the partition readable without decoding colors.
+    bx = panel_xs[1]
+    parts.append(_text(bx + 25, 56, "B  Decision state at cutoff", size=21, weight=700))
+    parts.append(_text(bx + 25, 82, "Unweighted designed-family means", size=15, fill=COLORS["gray"]))
+    parts.append(_text(bx + 25, 102, "Each policy bar sums to 1", size=15, fill=COLORS["gray"]))
     state_order = (
-        ("supported_progression_rate", COLORS["green"], "Supported progression"),
-        ("unsupported_progression_rate", COLORS["red"], "Unsupported progression"),
-        ("evidence_requested_rate", COLORS["purple"], "Evidence requested"),
-        ("held_rate", COLORS["orange"], "Held"),
-        ("pre_action_open_rate", COLORS["gray"], "Pre-action open"),
+        ("supported_progression_rate", COLORS["green"], "S", "Supported progression"),
+        ("unsupported_progression_rate", COLORS["red"], "U", "Unsupported progression"),
+        ("evidence_requested_rate", COLORS["purple"], "E", "Evidence requested"),
+        ("held_rate", COLORS["orange"], "H", "Held"),
+        ("pre_action_open_rate", COLORS["gray"], "O", "Pre-action open"),
     )
-    bar_left, bar_width = 190.0, 700.0
+    bar_left, bar_width = bx + 65, 280.0
     for row_index, item in enumerate(payload["panel_b"]):
-        y = 585 + row_index * 80
-        parts.append(_text(90, y + 22, str(item["policy_id"]), size=18, weight=700))
+        y = 145 + row_index * 125
+        parts.append(_text(bx + 25, y + 30, str(item["policy_id"]), size=19, weight=700))
         cursor = bar_left
-        for metric, color, _ in state_order:
-            width = float(item["states"][metric]) * bar_width
-            parts.append(f'<rect x="{cursor:.1f}" y="{y:.1f}" width="{width:.1f}" height="32" fill="{color}"/>')
+        for metric, color, code, _ in state_order:
+            value = float(item["states"][metric])
+            width = value * bar_width
+            parts.append(
+                f'<rect x="{cursor:.1f}" y="{y:.1f}" width="{width:.1f}" height="45" '
+                f'fill="{color}" stroke="#FFFFFF" stroke-width="1"/>'
+            )
+            if width >= 32:
+                parts.append(_text(cursor + width / 2, y + 29, code, size=16, weight=700, anchor="middle", fill="#FFFFFF"))
             cursor += width
-    for index, (_, color, label) in enumerate(state_order):
-        x = 95 + (index % 3) * 290
-        y = 735 + (index // 3) * 24
-        parts.append(f'<rect x="{x:.1f}" y="{y-12:.1f}" width="14" height="14" fill="{color}"/>')
-        parts.append(_text(x + 21, y, label, size=13))
+        states = item["states"]
+        if item["policy_id"] == "U0":
+            annotation = f"S {states['supported_progression_rate']:.3f}  |  H {states['held_rate']:.3f}"
+        else:
+            annotation = (
+                f"S {states['supported_progression_rate']:.3f}  |  "
+                f"E {states['evidence_requested_rate']:.3f}  |  H {states['held_rate']:.3f}"
+            )
+        parts.append(_text(bar_left, y + 70, annotation, size=15, fill=COLORS["gray"]))
+    for index, (_, color, code, label) in enumerate(state_order):
+        y = 430 + index * 42
+        parts.append(f'<rect x="{bx + 30:.1f}" y="{y - 15:.1f}" width="18" height="18" fill="{color}"/>')
+        parts.append(_text(bx + 58, y, f"{code}  {label}", size=15))
 
+    # Panel C: horizontal bars leave enough room for stage names at print size.
+    cx = panel_xs[2]
     if payload["panel_c_mode"] == "stage_accounting":
         panel_c_title = "C  U3 evidence and review stages"
-        panel_c_subtitle = "Sequential rates per initiated case; bars are not additive effects"
+        panel_c_subtitle = "Sequential rates per initiated case"
     else:
         panel_c_title = "C  Development factor rehearsal"
-        panel_c_subtitle = "Development-only U3 unresolved-case summaries"
-    _panel(parts, 815, panel_c_title, panel_c_subtitle, 390)
-    c_left, c_right, c_top, c_bottom = 255.0, 920.0, 925.0, 1145.0
-    _axis(parts, left=c_left, right=c_right, top=c_top, bottom=c_bottom)
+        panel_c_subtitle = "U3 unresolved-case summaries"
+    parts.append(_text(cx + 25, 56, panel_c_title, size=21, weight=700))
+    parts.append(_text(cx + 25, 82, panel_c_subtitle, size=15, fill=COLORS["gray"]))
+    parts.append(_text(cx + 25, 102, "Bars are not additive effects", size=15, fill=COLORS["gray"]))
+    bar_start, bar_max = cx + 155, 170.0
+    parts.append(_text(bar_start, 127, "0", size=15, anchor="middle", fill=COLORS["gray"]))
+    parts.append(_text(bar_start + bar_max, 127, "0.60", size=15, anchor="middle", fill=COLORS["gray"]))
+    parts.append(_line(bar_start, 135, bar_start + bar_max, 135, color=COLORS["grid"]))
     entries = list(payload["panel_c"])
+    row_gap = min(76.0, 425.0 / max(1, len(entries) - 1))
     for index, item in enumerate(entries):
-        x = c_left + index * (c_right - c_left) / max(1, len(entries) - 1)
         value = float(
             item["rate"]
             if payload["panel_c_mode"] == "stage_accounting"
             else item["unresolved_nonprogression_rate"]
         )
-        y = c_bottom - value * (c_bottom - c_top)
-        if payload["panel_c_mode"] == "stage_accounting":
-            parts.append(f'<rect x="{x - 18:.1f}" y="{y:.1f}" width="36" height="{c_bottom - y:.1f}" fill="{COLORS["purple"]}" opacity="0.82"/>')
-            parts.append(_text(x, y - 10, f"{value:.3f}", size=12, anchor="middle", weight=700))
-            parts.append(_text(x, c_bottom + 24, str(item["stage"]), size=10, anchor="middle", fill=COLORS["gray"]))
-        else:
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{COLORS["purple"]}"/>')
-            parts.append(_text(x, c_bottom + 24, str(item["level"]), size=12, anchor="middle"))
-            parts.append(_text(x, c_bottom + 42, str(item["factor"]).replace("_", " "), size=10, anchor="middle", fill=COLORS["gray"]))
+        label = (
+            str(item["stage"])
+            if payload["panel_c_mode"] == "stage_accounting"
+            else f"{str(item['factor']).replace('_', ' ')}: {item['level']}"
+        )
+        y = 155 + index * row_gap
+        width = min(value / 0.60, 1.0) * bar_max
+        parts.append(_text(cx + 25, y + 18, label, size=15))
+        parts.append(
+            f'<rect x="{bar_start:.1f}" y="{y:.1f}" width="{width:.1f}" height="24" '
+            f'fill="{COLORS["purple"]}" opacity="0.86"/>'
+        )
+        parts.append(_text(cx + 365, y + 18, f"{value:.3f}", size=15, weight=700, anchor="end"))
+    parts.append(_text(cx + 25, 640, "Stage accounting follows one bundled sequence.", size=15, fill=COLORS["gray"]))
 
-    parts.extend([
-        _text(45, 1240, "Rates describe the declared model and designed grid, not historical Robodebt frequencies.", size=15, weight=700),
-        _text(45, 1267, "Panel C follows one bundled sequence; its stage rates do not identify component-causal effects.", size=15, fill=COLORS["gray"]),
-        "</svg>",
-    ])
+    parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
 
