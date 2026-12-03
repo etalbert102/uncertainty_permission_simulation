@@ -104,6 +104,15 @@ def configure_styles(doc: Document):
     body.paragraph_format.line_spacing_rule = WD_LINE_SPACING.DOUBLE
     add_widow_control(body.paragraph_format)
 
+    list_style = styles.add_style("APA List", WD_STYLE_TYPE.PARAGRAPH)
+    list_style.base_style = normal
+    set_style_font(list_style, 12)
+    list_style.paragraph_format.first_line_indent = Inches(0)
+    list_style.paragraph_format.space_before = Pt(0)
+    list_style.paragraph_format.space_after = Pt(0)
+    list_style.paragraph_format.line_spacing_rule = WD_LINE_SPACING.DOUBLE
+    add_widow_control(list_style.paragraph_format)
+
     abstract = styles.add_style("APA Abstract", WD_STYLE_TYPE.PARAGRAPH)
     abstract.base_style = normal
     set_style_font(abstract, 11)
@@ -187,6 +196,76 @@ def configure_styles(doc: Document):
     table_text.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
     table_text.paragraph_format.space_before = Pt(0)
     table_text.paragraph_format.space_after = Pt(0)
+
+
+def add_list_numbering(doc: Document, *, ordered: bool) -> int:
+    """Create a single-level Word numbering definition for one Markdown list."""
+    numbering = doc.part.numbering_part.element
+    abstract_ids = [
+        int(node.get(qn("w:abstractNumId")))
+        for node in numbering.findall(qn("w:abstractNum"))
+    ]
+    num_ids = [
+        int(node.get(qn("w:numId")))
+        for node in numbering.findall(qn("w:num"))
+    ]
+    abstract_id = max(abstract_ids, default=-1) + 1
+    num_id = max(num_ids, default=0) + 1
+
+    abstract = OxmlElement("w:abstractNum")
+    abstract.set(qn("w:abstractNumId"), str(abstract_id))
+    multi_level = OxmlElement("w:multiLevelType")
+    multi_level.set(qn("w:val"), "singleLevel")
+    abstract.append(multi_level)
+
+    level = OxmlElement("w:lvl")
+    level.set(qn("w:ilvl"), "0")
+    start = OxmlElement("w:start")
+    start.set(qn("w:val"), "1")
+    level.append(start)
+    number_format = OxmlElement("w:numFmt")
+    number_format.set(qn("w:val"), "decimal" if ordered else "bullet")
+    level.append(number_format)
+    level_text = OxmlElement("w:lvlText")
+    level_text.set(qn("w:val"), "%1." if ordered else "•")
+    level.append(level_text)
+    justification = OxmlElement("w:lvlJc")
+    justification.set(qn("w:val"), "left")
+    level.append(justification)
+
+    paragraph_properties = OxmlElement("w:pPr")
+    tabs = OxmlElement("w:tabs")
+    tab = OxmlElement("w:tab")
+    tab.set(qn("w:val"), "num")
+    tab.set(qn("w:pos"), "720")
+    tabs.append(tab)
+    paragraph_properties.append(tabs)
+    indent = OxmlElement("w:ind")
+    indent.set(qn("w:left"), "720")
+    indent.set(qn("w:hanging"), "360")
+    paragraph_properties.append(indent)
+    level.append(paragraph_properties)
+    abstract.append(level)
+    numbering.append(abstract)
+
+    num = OxmlElement("w:num")
+    num.set(qn("w:numId"), str(num_id))
+    abstract_reference = OxmlElement("w:abstractNumId")
+    abstract_reference.set(qn("w:val"), str(abstract_id))
+    num.append(abstract_reference)
+    numbering.append(num)
+    return num_id
+
+
+def apply_list_numbering(paragraph, num_id: int):
+    paragraph_properties = paragraph._p.get_or_add_pPr()
+    numbering_properties = paragraph_properties.get_or_add_numPr()
+    level = OxmlElement("w:ilvl")
+    level.set(qn("w:val"), "0")
+    numbering_properties.append(level)
+    number = OxmlElement("w:numId")
+    number.set(qn("w:val"), str(num_id))
+    numbering_properties.append(number)
 
 
 def set_cell_margins(cell, top=70, start=90, bottom=70, end=90):
@@ -606,6 +685,8 @@ def export(source: Path, output: Path):
     figure_section_started = False
     current_table_number = None
     table3_section_started = False
+    current_list_kind = None
+    current_list_num_id = None
 
     with tempfile.TemporaryDirectory(prefix="apa_docx_figures_") as temp_name:
         temp_dir = Path(temp_name)
@@ -614,8 +695,30 @@ def export(source: Path, output: Path):
             line = lines[index]
             stripped = line.strip()
             if not stripped:
+                current_list_kind = None
+                current_list_num_id = None
                 index += 1
                 continue
+
+            list_match = re.match(
+                r"^(?:(?P<bullet>-)|(?P<number>\d+\.))\s+(?P<text>.+)$",
+                stripped,
+            )
+            if list_match:
+                list_kind = "ordered" if list_match.group("number") else "bullet"
+                if current_list_kind != list_kind or current_list_num_id is None:
+                    current_list_num_id = add_list_numbering(
+                        doc, ordered=list_kind == "ordered"
+                    )
+                    current_list_kind = list_kind
+                paragraph = doc.add_paragraph(style="APA List")
+                apply_list_numbering(paragraph, current_list_num_id)
+                add_markdown_runs(paragraph, list_match.group("text"))
+                index += 1
+                continue
+
+            current_list_kind = None
+            current_list_num_id = None
 
             if stripped in {
                 f"**{AUTHOR}**", AFFILIATION,
@@ -700,7 +803,22 @@ def export(source: Path, output: Path):
                 if current_figure:
                     current_figure = False
                     if figure_section_started:
-                        new_section(doc, "apa")
+                        next_content = next(
+                            (
+                                candidate.strip()
+                                for candidate in lines[index + 1 :]
+                                if candidate.strip()
+                            ),
+                            "",
+                        )
+                        # Figure 3 is followed immediately by the Table 3 lead-in.
+                        # Move directly between the two landscape sections instead of
+                        # creating an empty portrait section between them.
+                        if not (
+                            next_content.startswith("Table 3 reports")
+                            or next_content.startswith("**Table 3")
+                        ):
+                            new_section(doc, "apa")
                         figure_section_started = False
                 if current_table_number == 3 and table3_section_started:
                     new_section(doc, "apa")
