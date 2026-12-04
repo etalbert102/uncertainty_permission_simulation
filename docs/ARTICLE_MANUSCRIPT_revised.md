@@ -86,11 +86,11 @@ These conditions define a workflow vulnerability. Demonstrating exploitation wou
 
 ### 2.3 Literature and proposed integration
 
-Research on information structures, robust choice, selective classification, abstention, and uncertainty communication shows how evidence can be ordered, how ambiguity affects choice, and how uncertain outputs can be withheld or communicated (Blackwell, 1953; El-Yaniv & Wiener, 2010; Franc & Průša, 2019; Gilboa & Schmeidler, 1989; Prabhudesai et al., 2023). Anyabolu et al. (2026) make uncertainty-to-action bindings explicit, and Lin et al. (2026) examine evidence-to-action failures in tool-using agents. The present model adds a test on the set of actions an institution permits, tied to the review and timeout rules of a documented administrative process.
+Research on information structures, robust choice, selective classification, abstention, and uncertainty communication shows how evidence can be ordered, how ambiguity affects choice, and how uncertain outputs can be withheld or communicated (Blackwell, 1953; El-Yaniv & Wiener, 2010; Franc & Průša, 2019; Gilboa & Schmeidler, 1989; Prabhudesai et al., 2023). Anyabolu et al. (2026) make uncertainty-to-action bindings explicit. Liao et al. (2026) test how source authority changes agents' action selection, while Lin et al. (2026) examine evidence-to-action failures in tool-using agents. The present model adds a test on the set of actions an institution permits, tied to the review and timeout rules of a documented administrative process.
 
 Human oversight and contestability are institutional problems: a person must receive the case, see evidence bearing on the action, hold authority, and act in time. Work on automation bias, administrative burden, automated administration, and contestability develops these institutional conditions (Alon-Barkat & Busuioc, 2023; Bennett et al., 2026; Landau et al., 2024; Moynihan et al., 2015; Roehl, 2023; Roehl & Hansen, 2024; Sterz et al., 2024; Sztandar-Sztanderska, 2026). Green (2022) questions oversight mandates that lack evidence of effectiveness, while Hardy (2026) separates observation, interpretation, challenge, intervention, and recovery. This article asks a narrower question: does review bind the exact action, and what does the workflow do when review remains incomplete?
 
-Queueing, system safety, AI risk governance, and algorithmic impact assessment bring capacity, control structures, context, ownership, and feedback inside the unit of analysis (Leveson, 2012; Little, 1961; National Institute of Standards and Technology, 2023; Reisman et al., 2018). Lykouris and Weng (2025) optimize review admission and scheduling under congestion; Wang and Rachev (2026) analyze capacity regimes. Here, by contrast, the safeguards stay fixed, and event timing and shared queues determine how often their timeout branches activate.
+Queueing, system safety, AI risk governance, and algorithmic impact assessment bring capacity, control structures, context, ownership, and feedback inside the unit of analysis (Leveson, 2012; Little, 1961; Reisman et al., 2018; Tabassi, 2023). Deng (2026) treats automation as an authorization decision constrained by evidence freshness and review workload. Lykouris and Weng (2025), Montanari et al. (2026), and Wang and Rachev (2026) model admission, scheduling, queue control, and capacity regimes under congestion. This study holds safeguards fixed and uses event timing and shared queues to measure how often timeout branches activate.
 
 Robodebt scholarship explains how destructive effects arose and persisted and how rule-of-law safeguards failed (Carney, 2019; Rinta-Kahila et al., 2022). The application below uses the public process record for a narrower purpose: to test which exact actions satisfy robust permission and whether later safeguards repair an upstream permission defect.
 
@@ -177,7 +177,7 @@ The documented Online Compliance Intervention (OCI) sequence runs from aggregate
 
 ### 4.2 Sources and application validity
 
-A fixed ten-source packet assigns each kind of claim to a source. Ombudsman reports provide the principal process account (Commonwealth Ombudsman, 2017, 2019). Deloitte process maps provide node-level structure (Deloitte for the Royal Commission into the Robodebt Scheme, 2023a, 2023b, 2023c). The Royal Commission supplies attributed historical findings (Royal Commission into the Robodebt Scheme, 2023). Services Australia (2025) provides limited current context. The Ombudsman's later income-apportionment report is used only to distinguish apportionment from Robodebt income averaging (Commonwealth Ombudsman, 2023).
+A fixed source packet assigns each kind of claim to a source. Ombudsman reports provide the principal process account (Commonwealth Ombudsman, 2017, 2019). Deloitte process maps provide node-level structure (Deloitte, 2023a, 2023b, 2023c). The Royal Commission supplies attributed historical findings (Royal Commission into the Robodebt Scheme, 2023). Services Australia (2025) provides limited current context. The Ombudsman's later income-apportionment report is used only to distinguish apportionment from Robodebt income averaging (Commonwealth Ombudsman, 2023).
 
 Dated early and enhanced OCI profiles anchor the process facts and the analytical mapping. They do not supply the historical distributions (arrival, capacity, service, engagement, retrieval, correction, and restoration) required to calibrate the simulation.
 
@@ -185,9 +185,9 @@ Dated early and enhanced OCI profiles anchor the process facts and the analytica
 
 The early profile runs from the OCI launch in July 2016 through 19 January 2017, ending before the first specifically dated letter change.
 
-Under the documented OCI design, matched Australian Taxation Office (ATO) pay-as-you-go income and Centrelink information passed through refresh, inclusion, discrepancy, and risk rules. A notice was then sent through the selected digital channel or to the last-known address. The initial letter allowed 21 days from its date to respond, with a reminder after 14 days (Commonwealth Ombudsman, 2017, paras. 1.17–1.29; Deloitte for the Royal Commission into the Robodebt Scheme, 2023a, 2023b, 2023c).
+Under the documented OCI design, matched Australian Taxation Office (ATO) pay-as-you-go income and Centrelink information passed through refresh, inclusion, discrepancy, and risk rules. A notice was then sent through the selected digital channel or to the last-known address. The initial letter allowed 21 days from its date to respond, with a reminder after 14 days (Commonwealth Ombudsman, 2017, paras. 1.17–1.29; Deloitte, 2023a, 2023b, 2023c).
 
-A recipient who responded could correct employer, amount, and pay-period information and supply evidence; specified errors or unresolved inputs went to compliance-officer handling. Recipients nevertheless had to reconstruct historical income despite weaker information-gathering powers and possible bank-statement costs (Commonwealth Ombudsman, 2017, paras. 3.26–3.28). If the recipient did not respond, the design apportioned ATO earnings evenly over the reported employment period and calculated entitlement and any debt. The mapped process separates provisional computation from committed debt raising and debt advice: a debt notice made the account payable, after which recovery could begin. Later information could trigger reassessment or internal review (Commonwealth Ombudsman, 2017, paras. 1.17–1.29, Appendix B; Deloitte for the Royal Commission into the Robodebt Scheme, 2023c).
+A recipient who responded could correct employer, amount, and pay-period information and supply evidence; specified errors or unresolved inputs went to compliance-officer handling. Recipients nevertheless had to reconstruct historical income despite weaker information-gathering powers and possible bank-statement costs (Commonwealth Ombudsman, 2017, paras. 3.26–3.28). If the recipient did not respond, the design apportioned ATO earnings evenly over the reported employment period and calculated entitlement and any debt. The mapped process separates provisional computation from committed debt raising and debt advice: a debt notice made the account payable, after which recovery could begin. Later information could trigger reassessment or internal review (Commonwealth Ombudsman, 2017, paras. 1.17–1.29, Appendix B; Deloitte, 2023c).
 
 The critical transition came after nonresponse. Aggregate evidence became created fortnightly values, which could feed calculation and, if the process raised a debt, an actionable notice and recovery. The mapping follows that link among representation, deadline, and permission while keeping provisional calculation, committed debt, and external consequence separate.
 
@@ -211,7 +211,7 @@ Figure 2 contrasts the documented early OCI pathway with the enhanced repair bun
 
 ![Figure 2. Early and enhanced OCI process profiles.](figures/figure2_robodebt_process_profiles.svg)
 
-*Note.* Source-grounded process structure establishes analytical relevance; the simulation layer remains explicitly stylized rather than a numerical reconstruction of Robodebt. The historical process structure is synthesized from Commonwealth Ombudsman (2017, paras. 1.17–1.46, Appendix B) and Deloitte for the Royal Commission into the Robodebt Scheme (2023a, 2023b, 2023c).
+*Note.* Source-grounded process structure establishes analytical relevance; the simulation layer remains explicitly stylized rather than a numerical reconstruction of Robodebt. The historical process structure is synthesized from Commonwealth Ombudsman (2017, paras. 1.17–1.46, Appendix B) and Deloitte (2023a, 2023b, 2023c).
 
 ### 4.5 Formal crosswalk and inference limits
 
@@ -467,11 +467,11 @@ Commonwealth Ombudsman. (2019). *Centrelink’s automated debt raising and recov
 
 Commonwealth Ombudsman. (2023). *Lessons in lawfulness: Own motion investigation into Services Australia’s and the Department of Social Services’ response to the question of the lawfulness of income apportionment before 7 December 2020*. https://www.ombudsman.gov.au/__data/assets/pdf_file/0040/299947/Income-Apportionment-Lawfulness.pdf
 
-Deloitte for the Royal Commission into the Robodebt Scheme. (2023a). *2B. Identity matching—OCI and EIC*. https://robodebt.royalcommission.gov.au/system/files/2023-03/2B-Identity-Matching-Process-Map-OCI-and-EIC.pdf
+Deloitte. (2023a). *2B. Identity matching—OCI and EIC*. https://robodebt.royalcommission.gov.au/publications/deloitte-robodebt-process-maps
 
-Deloitte for the Royal Commission into the Robodebt Scheme. (2023b). *3B. Income matching—OCI*. https://robodebt.royalcommission.gov.au/system/files/2023-03/3B-Income-Matching-Process-Map-OCI.pdf
+Deloitte. (2023b). *3B. Income matching—OCI*. https://robodebt.royalcommission.gov.au/publications/deloitte-robodebt-process-maps
 
-Deloitte for the Royal Commission into the Robodebt Scheme. (2023c). *4B. Debt calculation and notification—OCI baseline*. https://robodebt.royalcommission.gov.au/system/files/2023-03/4B-Debt-Calculation-and-Notification-Process-Map-OCI.pdf
+Deloitte. (2023c). *4B. Debt calculation and notification—OCI baseline*. https://robodebt.royalcommission.gov.au/publications/deloitte-robodebt-process-maps
 
 Deng, J. (2026). When can fraud operations authorize automation? A decision-support framework for fresh audit evidence and review workload. arXiv. https://arxiv.org/abs/2608.08577
 
@@ -501,11 +501,9 @@ Montanari, G., Scarsini, M., & Perchet, V. (2026). Learning when to automate: Qu
 
 Moynihan, D. P., Herd, P., & Harvey, H. (2015). Administrative burden: Learning, psychological, and compliance costs in citizen–state interactions. *Journal of Public Administration Research and Theory, 25*(1), 43–69. https://doi.org/10.1093/jopart/muu009
 
-National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)*. https://doi.org/10.6028/NIST.AI.100-1
-
 Prabhudesai, S., Yang, L., Asthana, S., Huan, X., Liao, Q. V., & Banovic, N. (2023). Understanding uncertainty: How lay decision-makers perceive and interpret uncertainty in human-AI decision making. In *Proceedings of the 28th International Conference on Intelligent User Interfaces* (pp. 379–396). Association for Computing Machinery. https://doi.org/10.1145/3581641.3584033
 
-Reisman, D., Schultz, J., Crawford, K., & Whittaker, M. (2018). *Algorithmic impact assessments: A practical framework for public agency accountability*. AI Now Institute. https://ainowinstitute.org/publication/algorithmic-impact-assessments-report-2
+Reisman, D., Schultz, J., Crawford, K., & Whittaker, M. (2018). *Algorithmic impact assessments: A practical framework for public agency accountability*. AI Now Institute. https://ainowinstitute.org/publications/algorithmic-impact-assessments-report-2
 
 Rinta-Kahila, T., Someh, I., Gillespie, N., Indulska, M., & Gregor, S. (2022). Algorithmic decision-making and system destructiveness: A case of automatic debt recovery. *European Journal of Information Systems, 31*(3), 313–338. https://doi.org/10.1080/0960085X.2021.1960905
 
@@ -520,5 +518,7 @@ Services Australia. (2025). *Automation and artificial intelligence strategy 202
 Sterz, S., Baum, K., Biewer, S., Hermanns, H., Lauber-Rönsberg, A., Meinel, P., & Langer, M. (2024). On the quest for effectiveness in human oversight: Interdisciplinary perspectives. In *Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency* (pp. 2495–2507). Association for Computing Machinery. https://doi.org/10.1145/3630106.3659051
 
 Sztandar-Sztanderska, K. (2026). How context matters: Human oversight of automated decision-making systems in welfare administration. *Journal of European Social Policy, 36*(3), 255–269. https://doi.org/10.1177/09589287251358069
+
+Tabassi, E. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)*. National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1
 
 Wang, Z., & Rachev, S. T. (2026). Operating imperfect AI: Reliability drift and human congestion. arXiv. https://arxiv.org/abs/2601.22295
