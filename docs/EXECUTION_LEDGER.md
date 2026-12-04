@@ -1338,3 +1338,19 @@ Date: 2026-11-26
 The final Word submission was renamed from `ARTICLE_MANUSCRIPT_APA.docx` to `Talbert_From_Incomplete_Evidence_to_Automated_Action.docx` so the downloaded attachment identifies both its author and subject. Current package links and the submission-readiness receipt use the new name; earlier ledger entries retain the filename used when their commands were executed.
 
 The rename changed no document bytes. The Word file retains SHA-256 `6268db90a525bef3b05c940e243953ff1d894a3ce49885cd5a6938f98124ff38`, so the completed 41-page visual inspection and structural audits remain applicable. ZIP integrity passes, and the release gate passes with all 218 tests.
+
+## Final Email-Submission Package and Versioned Snapshot
+
+Status: complete; author attestations isolated before sending
+
+Date: 2026-12-04
+
+The official project page was rechecked and continued to direct full-article submissions to `futureofdecisionmaking@gmail.com` by December 18, 2026. It linked the same extended-paper call, whose SHA-256 remained `b2c1f2a0392939486cc59accd82697e5bb23d5543cf252e5c4f1d057dfd04986`. No separate publisher style file was visible. The submission package therefore retains the verified APA-formatted manuscript and adds a layout-matched PDF, a copy-ready email, and an author-only confirmation checklist. The optional technical appendix remains repository-only unless the editors request it.
+
+The package implementation is commit `42cf132`. The duplicate `docs/ARTICLE_MANUSCRIPT_revised.md` was byte-identical to the canonical manuscript and was removed. A stale reference to the retired `docs/SUBMISSION_READINESS_RECEIPT.md` was replaced with the current evidence-packet path. The data-and-code statement now identifies the public repository and fixed `v1.0.0` release. `CITATION.cff` records version `1.0.0` and the release date.
+
+The call-counted manuscript contains 8,302 whitespace-delimited words before `References`, leaving 1,698 below the 10,000-word ceiling. The final Markdown, Word, and PDF SHA-256 hashes are `74a2e47dab70cb63ef58f1e943ebbca9590c3a50c07fd6bed745e0fdb1ad53c5`, `9569fbeebd386a42fc4d868d11589ec1f58fbfbbbb94852d1f18aabef91f19f7`, and `c23dc7032ddf21304bccd8ab96f030397bb96363fab9202ae0d819ebe88550e1`. The Word and PDF copies each contain 43 pages. All 43 rendered pages were inspected at full resolution. Figures 1–3, Tables 1–3, the portrait/landscape transitions, the updated availability statement, references, and final page are unclipped and legible.
+
+Verification included the portable repository gate, the document accessibility, image, heading, section, and style audits, DOCX ZIP integrity, tracked-change and comment scans, PDF text extraction, local Markdown-link validation, placeholder search, and `git diff --check`. Results were 218 passing tests, `release: true`, zero accessibility findings, three expected inline images, 11 Heading 1 and 37 Heading 2 paragraphs, eight correctly oriented Word sections, no tracked changes or comments, no missing local links, and no unresolved packet placeholders.
+
+The remaining author-only checks are factual attestations rather than production defects: funding, competing interests, originality or simultaneous-submission status, and optional ORCID. The repository supplies accurate ethics and generative-AI-assistance language for use if the editors or publisher request declarations. Publisher-style conversion remains a post-release formatting dependency if a style file appears before submission.
