@@ -100,8 +100,8 @@
       <text x="91" y="461" font-size="18" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
       <text x="125" y="449" font-size="17" font-weight="700" fill="#17212B">Test weaker evidence</text>
       <text x="125" y="470" font-size="15" fill="#52606D">against permission</text>
-      <text x="420" y="449" font-size="15" fill="#17212B">Does information loss add unsupported</text>
-      <text x="420" y="470" font-size="15" fill="#17212B">automatic progression?</text>
+      <text x="420" y="449" font-size="15" fill="#17212B">Does weaker evidence permit progression</text>
+      <text x="420" y="470" font-size="15" fill="#17212B">excluded by an admissible refinement?</text>
       <text x="860" y="449" font-size="15" fill="#17212B">F1 refinement certificate</text>
       <text x="860" y="470" font-size="15" fill="#52606D">F2 intervention pair</text>
     </g>

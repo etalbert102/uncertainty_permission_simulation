@@ -197,11 +197,11 @@ The record fixes the 21-day clock, the 14-day reminder, the averaging transition
 
 ### 4.4 Enhanced OCI and repair mechanisms
 
-The enhanced profile gathers changes documented in early 2017 without assigning them a fictitious common start date. The Commonwealth Ombudsman's (2017) April report dates the first letter revision to 20 January and records further changes during February. The bundle added direct access using a confirmation code and customer reference number, clearer contact information, registered-mail and telephone follow-up, more recent address information where authorized, and 28 days from receipt to respond with a signposted extension route.
+The enhanced profile gathers changes documented in early 2017 without assigning them a fictitious common start date. The Commonwealth Ombudsman's (2017) April report dates the first letter revision to 20 January and records further changes during February. The bundle added direct access using a confirmation code and customer reference number, clearer contact information, and 28 days from receipt to respond with a signposted extension route. To address non-receipt after a move, the initial and first reminder letters were sent by registered mail; if the process remained incomplete after a second reminder, the Department of Human Services would attempt telephone contact and, where authorized, consult more recent address data.
 
 The documented design routed disputed inputs, complex circumstances, selected other-income answers, and record-access difficulties to manual intervention. It added bank-statement entry, clearer handling when payslips were unavailable, a visible estimated gross amount, and more opportunity to revise inputs. The Ombudsman reported that bank statements were accepted when other historical-income evidence was unavailable. It separately reported the agency's statement that collector referral after nonresponse required a notice to have been received and ignored; enforcement in particular cases is not established (Commonwealth Ombudsman, 2017, paras. 1.30–1.46).
 
-These improvements to access and surfacing left the evidentiary basis for aggregate-only debt calculation unchanged. The same rule-level counterexample therefore defeats F1 under the study's specification: better access and surfacing cannot make averaging robust to every same-total refinement. An actual historical debt remains `unassessable` without its exact action, income timing, benefit record, and applicable support rule. A downstream condition requiring receipt and nonresponse cannot supply missing upstream period evidence. Enforcement and later variants fall outside the profile.
+The enhanced profile still allowed ATO data to be applied when a recipient did not complete the process. For that aggregate-only branch, the same excluding refinement remains available, so the averaging rule still fails F1 under the study's specification. Better access and surfacing do not make the exact debt action independently supported under every same-total refinement. An actual historical debt remains `unassessable` without its exact action, income timing, benefit record, and applicable support rule. The separate collector-referral condition operates downstream: requiring receipt and nonresponse before referral supplies no missing period evidence for the debt action. Enforcement and later variants fall outside the profile.
 
 Figure 2 contrasts the documented early OCI pathway with the enhanced repair bundle and identifies the separate simulation layer.
 
@@ -340,7 +340,7 @@ Doubling retrieval latency left the central pattern unchanged. U3 and U0 still p
 
 ![Figure 3. Timeout activation, decision states, and information stages.](figures/figure3_simulation_results.svg)
 
-*Note.* The figure reports the frozen core simulation of 108 designed families with 30 paired replications per family. Panel A uses initiated cases for timeout activation and review requests for timely completion. Panel B partitions every initiated U0 and U3 case into one decision state. Panel C follows U3 cases through sequential evidence and review stages; its bars are stage rates, not additive components or independent effects.
+*Note.* The figure reports the frozen core simulation of 108 designed families with 30 paired replications per family. Panel A uses initiated cases for timeout activation and review requests for timely completion. Panel B partitions every initiated U0 and U3 case into one decision state and uses "progression with unmet prerequisites" for the unsupported-progression state defined in Section 5.4. Panel C follows U3 cases through sequential evidence and review stages; its bars are stage rates, not additive components or independent effects.
 
 Table 3 reports the main quantities, including the exclusive partition of the fail-open progression union.
 
@@ -403,7 +403,7 @@ Declare the consequence vector and baseline before assessing restoration. Correc
 
 ### 7.7 Fixed Robodebt worked example
 
-The worked example is a nonhistorical pair. It fixes the case, evidence, process, resources, rules, and draws, and changes only the policy. After an assumed failed notice and deadline expiry, impute and progress permits action on imputed period values, while information first holds the case and seeks evidence. The comparison joins access failure, imputation, deadline expiry, and permission in a single trace. Recovery and restoration remain unassessed because they require additional records, rules, baselines, and observation horizons.
+The worked example is a nonhistorical pair. It fixes the case, starting aggregate evidence, access state, potential later evidence, process, resources, rules, and draws, and changes only the policy. Under impute and progress, the failed notice runs to the day-21 deadline; the model then imputes period values and progresses on day 22. Information first instead holds the case and requests records on day 1, receives period evidence on day 10, and records a supported disposition on day 15. The comparison joins access failure, imputation, deadline expiry, and permission in a single trace. Recovery and restoration remain unassessed because they require additional records, rules, baselines, and observation horizons.
 
 ### 7.8 Governance interventions and transfer limits
 

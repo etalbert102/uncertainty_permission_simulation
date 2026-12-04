@@ -67,7 +67,7 @@ The intake worksheet records the workflow and version, evaluation unit, conseque
 
 ## S5. Fixed Robodebt bounded trace
 
-The worked trace is an inspectable scripted illustration, not a representative or independently derived result. It holds the case, evidence, access, later evidence, process, clocks, evaluation rules, resources, and draws fixed. Only the policy changes: impute and progress versus agency-assisted information first. F0–F4 describe what follows from those declared inputs. Capacity/service and the substantive recovery/restoration endpoints are `omitted_by_claim_limit` because the fixture does not independently derive the inputs needed to establish them.
+The worked trace is an inspectable scripted illustration, not a representative or independently derived result. It holds the case, starting aggregate evidence, access state, potential later evidence, process, clocks, evaluation rules, resources, and draws fixed. Only the policy changes: impute and progress versus agency-assisted information first. F0–F4 describe what follows from those declared inputs. Capacity/service and the substantive recovery/restoration endpoints are `omitted_by_claim_limit` because the fixture does not independently derive the inputs needed to establish them.
 
 ### Table S1. Assessment profile
 

@@ -223,7 +223,12 @@ def build_svg(receipt: dict[str, object], *, development: bool = False) -> str:
     parts.append(_text(bx + 25, 102, "Each policy bar sums to 1", size=15, fill=COLORS["gray"]))
     state_order = (
         ("supported_progression_rate", COLORS["green"], "S", "Supported progression"),
-        ("unsupported_progression_rate", COLORS["red"], "U", "Unsupported progression"),
+        (
+            "unsupported_progression_rate",
+            COLORS["red"],
+            "P",
+            "Progression with unmet prerequisites",
+        ),
         ("evidence_requested_rate", COLORS["purple"], "E", "Evidence requested"),
         ("held_rate", COLORS["orange"], "H", "Held"),
         ("pre_action_open_rate", COLORS["gray"], "O", "Pre-action open"),
