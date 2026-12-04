@@ -447,7 +447,7 @@ The process-red-team diagnostic reduces to three questions. When evidence weaken
 
 ## Data and Code Availability
 
-Code, configuration files, frozen manifests, analysis artifacts, and the evidence packet are publicly available at https://github.com/etalbert102/uncertainty_permission_simulation. Public access was verified without authentication on 26 November 2026.
+Code, configuration files, frozen manifests, analysis artifacts, and the evidence packet are publicly available at https://github.com/etalbert102/uncertainty_permission_simulation. The fixed submission snapshot is archived at https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.0. Public access was verified without authentication on 4 December 2026.
 
 ## References
 

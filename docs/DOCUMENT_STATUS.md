@@ -9,6 +9,7 @@ The repository contains current reader-facing records and immutable historical d
 - `docs/ARTICLE_MANUSCRIPT.md`: current article text.
 - `docs/ARTICLE_SUPPLEMENTARY_MATERIAL.md`: current supplement.
 - `docs/STUDY_PLAN.md`: final plan status and retained design history.
+- `submission/README.md`: current email-submission packet and final author checks.
 
 ## Frozen historical inputs
 

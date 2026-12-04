@@ -7,8 +7,8 @@ authors:
     given-names: Eli
 repository-code: "https://github.com/etalbert102/uncertainty_permission_simulation"
 url: "https://github.com/etalbert102/uncertainty_permission_simulation"
-version: 0.1.0
-date-released: 2026-11-30
+version: 1.0.0
+date-released: 2026-12-04
 license: MIT
 abstract: >-
   Formal evaluation, dynamic simulation, documented Robodebt application,

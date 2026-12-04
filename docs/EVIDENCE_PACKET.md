@@ -2,7 +2,7 @@
 
 Status: complete reproducibility record; public repository access verified
 
-Updated: 2026-11-30
+Updated: 2026-12-04
 
 Study: *From Incomplete Evidence to Automated Action: Robust Permission, Review Capacity, and Robodebt*
 
@@ -28,7 +28,7 @@ Evidence is interpreted in this order:
 | Core and sensitivity suites | `outputs/confirmatory_v4/`; `outputs/sensitivity_information_latency_v4/` | complete and reconciled |
 | Behavioral continuity | [Freeze 4/5 machine audit](FREEZE4_FREEZE5_DIFFERENTIAL_AUDIT.json) | all 32,400 pairs pass |
 | Full results | analysis JSON, [Figure 3](figures/figure3_simulation_results.svg), [Table 3 data](tables/table3_simulation_results.json) | synchronized |
-| Manuscript package | [article](ARTICLE_MANUSCRIPT.md), [supplement](ARTICLE_SUPPLEMENTARY_MATERIAL.md), [APA Word copy](Talbert_From_Incomplete_Evidence_to_Automated_Action.docx) | regenerated and inspected |
+| Manuscript package | [article](ARTICLE_MANUSCRIPT.md), [supplement](ARTICLE_SUPPLEMENTARY_MATERIAL.md), [APA Word copy](Talbert_From_Incomplete_Evidence_to_Automated_Action.docx), and [submission PDF](Talbert_From_Incomplete_Evidence_to_Automated_Action.pdf) | regenerated and inspected |
 | Repository checks | tests; `scripts/verify_repo.py` | 218 tests and release gate pass |
 
 ## 3. Freeze identity and execution
@@ -92,8 +92,8 @@ Under the study-authored period-evidence specification, the documented averaging
 
 ## 7. Manuscript and artifact QA
 
-- Markdown count before `References`: 8,300 whitespace-delimited words, leaving 1,700 below the 10,000-word ceiling.
-- APA Word export: 43 rendered pages, three tables, three figures, and three correctly oriented sections.
+- Markdown count before `References`: 8,302 whitespace-delimited words, leaving 1,698 below the 10,000-word ceiling.
+- APA Word and PDF exports: 43 rendered pages, three tables, three figures, and three correctly oriented sections.
 - Full-resolution visual inspection: all 43 pages pass; exhibits are legible and unclipped.
 - ZIP integrity: pass.
 - Accessibility: zero high-, medium-, or low-severity findings.
@@ -126,4 +126,4 @@ PYTHONPATH=src .venv/bin/python -m uncertainty_permission_simulation.cli analyze
 
 The same `run`, `reconcile`, and `analyze` sequence applies to `experiments/configs/sensitivity_information_latency_v1.yaml`. The compact result chain is committed; ignored append-only attempt files are deterministically regenerable from frozen inputs.
 
-The repository is public at https://github.com/etalbert102/uncertainty_permission_simulation. Unauthenticated checks of the repository page and raw manuscript source both returned HTTP 200 on 26 November 2026.
+The repository is public at https://github.com/etalbert102/uncertainty_permission_simulation. The fixed submission snapshot is released as `v1.0.0` at https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.0. Unauthenticated checks of the repository page and raw manuscript source both returned HTTP 200 on 4 December 2026.

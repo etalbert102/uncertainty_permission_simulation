@@ -1,0 +1,20 @@
+To: futureofdecisionmaking@gmail.com
+Subject: Full article submission — From Incomplete Evidence to Automated Action
+
+Dear Future of Decision-Making editors,
+
+Please find attached my article, “From Incomplete Evidence to Automated Action: Robust Permission, Review Capacity, and Robodebt,” for consideration in the edited volume Emerging Technologies and the Future of Decision-Making: Organizations, Processes, Governance and Capability Development.
+
+The article proposes robust permission as a test for what an automated workflow may do when its evidence becomes less informative. It applies the test to the documented Robodebt process, uses a dynamic simulation to show how review capacity and timeout rules make the permission boundary operationally consequential, and translates the analysis into a five-step diagnostic for organizations adopting AI-enabled decision systems.
+
+The manuscript contains 8,302 words before the bibliography. A public repository containing the code, frozen study materials, compact results, and verification records is available at https://github.com/etalbert102/uncertainty_permission_simulation. The exact submission snapshot is archived as release v1.0.0.
+
+I have attached both Word and PDF copies of the article. I am an independent researcher, and my contact details appear on the title page.
+
+Thank you for your consideration.
+
+Best,
+
+Eli Talbert
+Independent researcher
+etalbert102@gmail.com

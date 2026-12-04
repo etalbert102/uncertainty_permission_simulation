@@ -16,8 +16,10 @@ These quantities describe the declared simulation grid. They are not estimates o
 ## Start here
 
 - [Submission manuscript](docs/Talbert_From_Incomplete_Evidence_to_Automated_Action.docx)
+- [Submission PDF](docs/Talbert_From_Incomplete_Evidence_to_Automated_Action.pdf)
 - [Markdown manuscript](docs/ARTICLE_MANUSCRIPT.md)
 - [Evidence packet](docs/EVIDENCE_PACKET.md)
+- [Email-submission packet](submission/README.md)
 - [Five-minute quickstart](docs/QUICKSTART.md)
 - [Command reference](docs/COMMAND_REFERENCE.md)
 - [Optional technical appendix](docs/ARTICLE_SUPPLEMENTARY_MATERIAL.md)
@@ -108,13 +110,14 @@ outputs/              Compact run indices, reconciliations, and analyses
 reporting/            Deterministic exhibit builders and Word export
 scripts/              Frozen study validators and strict release verification
 src/                  Simulation and formal-evaluation implementation
+submission/           Email text, author confirmations, and send checklist
 tests/                Unit and integration tests
 tools/                Public verification utilities outside the scientific freeze
 ```
 
 ## Reuse and citation
 
-The repository is released under the [MIT License](LICENSE). Citation metadata are provided in [CITATION.cff](CITATION.cff).
+The repository is released under the [MIT License](LICENSE). Citation metadata are provided in [CITATION.cff](CITATION.cff). The exact submission snapshot is preserved in [release v1.0.0](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.0).
 
 ## Historical status language
 

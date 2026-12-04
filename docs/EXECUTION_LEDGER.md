@@ -1051,7 +1051,7 @@ Final verification:
 - all 178 tests pass; and
 - `scripts/verify_repo.py --release` passes with release status `true`, unchanged manifest hash `35f360d81e7eebe1effeae813f4144991b0fa043001df6d920d3f8592bfee65c`, and the stored core, sensitivity, and negative-control identities.
 
-The only remaining external activation is to make the project repository public and confirm that the data-and-code link resolves before submission. That action is intentionally project-lead controlled. The detailed current certificate is `docs/SUBMISSION_READINESS_RECEIPT.md`.
+The only remaining external activation at this stage was to make the project repository public and confirm that the data-and-code link resolved before submission. That action was intentionally project-lead controlled and was completed on 26 November 2026. Current completion evidence is maintained in `docs/EVIDENCE_PACKET.md`; this historical receipt records the earlier local-readiness state.
 
 ## Slice 6 Call-Fit Editorial Revision
 

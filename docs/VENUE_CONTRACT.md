@@ -1,6 +1,6 @@
 # Venue and Submission Contract
 
-Status: authoritative call verified on 2026-11-01; confirmatory freeze input
+Status: authoritative call verified on 2026-11-01; submission route reverified on 2026-12-04; confirmatory freeze input
 
 ## Source identity
 
@@ -11,6 +11,9 @@ Status: authoritative call verified on 2026-11-01; confirmatory freeze input
 - Retrieved format: PDF 1.3, four pages, 129,758 bytes
 - Retrieval date: 2026-11-01, America/New_York
 - Repository record: this metadata and requirements transcription; the remote PDF bytes are not redistributed
+- Current project page: `https://cisac.fsi.stanford.edu/gtg/future-decision-making`
+- Submission route: email the full article to `futureofdecisionmaking@gmail.com`
+- Submission-route verification: the current project page still listed the December 18, 2026 deadline and the same extended-paper call on 2026-12-04; no separate publisher style file was visible
 
 ## Binding requirements
 
