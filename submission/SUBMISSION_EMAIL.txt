@@ -7,7 +7,7 @@ Please find attached my article, “From Incomplete Evidence to Automated Action
 
 The article proposes robust permission as a test for what an automated workflow may do when its evidence becomes less informative. It applies the test to the documented Robodebt process, uses a dynamic simulation to show how review capacity and timeout rules make the permission boundary operationally consequential, and translates the analysis into a five-step diagnostic for organizations adopting AI-enabled decision systems.
 
-The manuscript contains 9,111 words before the bibliography under the repository's conservative Markdown-source count. A public repository containing the code, frozen study materials, compact results, and verification records is available at https://github.com/etalbert102/uncertainty_permission_simulation.
+The manuscript contains 9,313 words before the bibliography under the repository's conservative Markdown-source count. A public repository containing the code, frozen study materials, compact results, and verification records is available at https://github.com/etalbert102/uncertainty_permission_simulation.
 
 I have attached both Word and PDF copies of the article. My contact details appear on the title page.
 
