@@ -113,7 +113,7 @@
       <text x="125" y="507" font-size="17" font-weight="700" fill="#17212B">Test operational</text>
       <text x="125" y="528" font-size="15" fill="#52606D">review</text>
       <text x="420" y="507" font-size="15" fill="#17212B">Can review block unsupported action and reach</text>
-      <text x="420" y="528" font-size="15" fill="#17212B">a supported disposition before the deadline?</text>
+      <text x="420" y="528" font-size="15" fill="#17212B">a supported outcome before the deadline?</text>
       <text x="860" y="507" font-size="15" fill="#17212B">action-bound authorization</text>
       <text x="860" y="528" font-size="15" fill="#52606D">gate safety + service clock</text>
     </g>
@@ -138,7 +138,7 @@
       <text x="125" y="644" font-size="15" fill="#52606D">and restoration</text>
       <text x="420" y="623" font-size="15" fill="#17212B">Was correction reachable, usable, completed,</text>
       <text x="420" y="644" font-size="15" fill="#17212B">and restorative?</text>
-      <text x="860" y="623" font-size="15" fill="#17212B">path + horizon + consequence vector</text>
+      <text x="860" y="623" font-size="15" fill="#17212B">path + period + consequences</text>
       <text x="860" y="644" font-size="15" fill="#52606D">opportunity, uptake, repair, residuals</text>
     </g>
   </g>
