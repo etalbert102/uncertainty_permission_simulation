@@ -18,9 +18,9 @@ Do not attach the optional technical appendix unless the editors request it. The
 - Complete the author-only confirmations in [AUTHOR_CONFIRMATIONS.md](AUTHOR_CONFIRMATIONS.md). Do not attach that checklist.
 - Confirm that the attachment names, title, author name, affiliation, and correspondence address are correct.
 - Open both attachments from the final email draft and check the first page, Table 3, all three figures, references, and final page.
-- Confirm that release `v1.0.0` resolves while logged out: https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.0
+- After the final manuscript commit, create a versioned submission release and confirm that its page and attached source archive resolve while logged out.
 - Send before December 18, 2026, and retain the sent email and attachments as the submission record.
 
 ## Style status
 
-The extended-paper call says that a publisher style file will be released on the project website. No separate style file was visible when the submission route was rechecked on December 4, 2026. The manuscript therefore uses the verified APA-formatted package already prepared for review. If the editors release a style file before submission, compare it with the package before sending; do not make substantive changes while reformatting.
+The extended-paper call says that a publisher style file will be released on the project website. No separate style file was visible when the submission route was rechecked on December 6, 2026. The manuscript therefore uses the verified APA-formatted package already prepared for review. If the editors release a style file before submission, compare it with the package before sending; do not make substantive changes while reformatting.

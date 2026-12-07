@@ -92,14 +92,14 @@ Under the study-authored period-evidence specification, the documented averaging
 
 ## 7. Manuscript and artifact QA
 
-- Markdown count before `References`: 8,447 whitespace-delimited words, leaving 1,553 below the 10,000-word ceiling.
-- APA Word and PDF exports: 43 rendered pages, three tables, three figures, and three correctly oriented sections.
-- Full-resolution visual inspection: all 43 pages pass; exhibits are legible and unclipped.
+- Markdown count before `References`: 9,111 whitespace-delimited words, leaving 889 below the 10,000-word ceiling.
+- APA Word and PDF exports: 45 rendered pages, three tables, three figures, and eight correctly oriented sections.
+- Full-resolution visual inspection: all 45 pages pass; exhibits are legible and unclipped.
 - ZIP integrity: pass.
 - Accessibility: zero high-, medium-, or low-severity findings.
 - Images: three inline images with expected dimensions.
 - Section audit: portrait, landscape Table 3, then portrait restoration.
-- Heading audit: 11 Heading 1 and 37 Heading 2 paragraphs; exhibit labels use their dedicated style.
+- Heading audit: 11 Heading 1 and 36 Heading 2 paragraphs; exhibit labels use their dedicated style.
 - Repository regression: 218 tests pass.
 
 ## 8. Reproduction and public access
@@ -126,4 +126,4 @@ PYTHONPATH=src .venv/bin/python -m uncertainty_permission_simulation.cli analyze
 
 The same `run`, `reconcile`, and `analyze` sequence applies to `experiments/configs/sensitivity_information_latency_v1.yaml`. The compact result chain is committed; ignored append-only attempt files are deterministically regenerable from frozen inputs.
 
-The repository is public at https://github.com/etalbert102/uncertainty_permission_simulation. The fixed submission snapshot is released as `v1.0.0` at https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.0. Unauthenticated checks of the repository page and raw manuscript source both returned HTTP 200 on 4 December 2026.
+The repository is public at https://github.com/etalbert102/uncertainty_permission_simulation. Unauthenticated checks of the repository page and raw manuscript source returned HTTP 200 on 6 December 2026. A new versioned release must preserve the final submission package after the manuscript commit; `v1.0.0` preserves an earlier public package and is not the current submission snapshot.
