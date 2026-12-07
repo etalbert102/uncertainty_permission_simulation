@@ -4,10 +4,12 @@ Complete these checks before sending. This file is an author checklist, not a su
 
 ## Required confirmations
 
-- [ ] **Funding:** Confirm either “This research received no external funding” or replace it with the accurate funder and grant information.
-- [ ] **Competing interests:** Confirm either “The author declares no competing interests” or provide the accurate disclosure.
-- [ ] **Originality and simultaneous submission:** Confirm that the article may be submitted under the editors' originality and exclusivity requirements. The call does not state a simultaneous-submission policy, so do not make an unsupported declaration in the cover email.
-- [ ] **Author identity:** Confirm the displayed name, MITRE affiliation, and correspondence email. Add an ORCID only if desired or requested.
+- [x] **Funding:** The author confirms that this research received no external funding.
+- [x] **Competing interests:** The author declares no competing interests.
+- [x] **Originality and simultaneous submission:** The author confirms that the article is eligible for submission under the editors' originality and exclusivity requirements. The call does not state a simultaneous-submission policy, so the cover email makes no unsupported declaration.
+- [x] **Author identity:** The author confirms the displayed name, MITRE affiliation, and correspondence email. No ORCID is supplied because none is required.
+
+Confirmed by the author on December 7, 2026.
 
 ## Ready disclosure language
 
