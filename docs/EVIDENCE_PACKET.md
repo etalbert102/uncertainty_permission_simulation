@@ -92,7 +92,7 @@ Under the study-authored period-evidence specification, the documented averaging
 
 ## 7. Manuscript and artifact QA
 
-- Markdown count before `References`: 8,257 whitespace-delimited words, leaving 1,743 below the 10,000-word ceiling.
+- Markdown count before `References`: 8,447 whitespace-delimited words, leaving 1,553 below the 10,000-word ceiling.
 - APA Word and PDF exports: 43 rendered pages, three tables, three figures, and three correctly oriented sections.
 - Full-resolution visual inspection: all 43 pages pass; exhibits are legible and unclipped.
 - ZIP integrity: pass.
