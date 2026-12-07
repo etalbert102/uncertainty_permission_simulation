@@ -32,7 +32,7 @@ TITLE = (
     "Capacity, and Robodebt"
 )
 AUTHOR = "Eli Talbert"
-AFFILIATION = "Independent researcher"
+AFFILIATION = "MITRE"
 CORRESPONDENCE_EMAIL = "etalbert102@gmail.com"
 
 FIGURE_ALTS = {

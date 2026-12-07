@@ -2,7 +2,7 @@
 
 Status: complete reproducibility record; public repository access verified
 
-Updated: 2026-12-04
+Updated: 2026-12-06
 
 Study: *From Incomplete Evidence to Automated Action: Robust Permission, Review Capacity, and Robodebt*
 
@@ -92,7 +92,7 @@ Under the study-authored period-evidence specification, the documented averaging
 
 ## 7. Manuscript and artifact QA
 
-- Markdown count before `References`: 8,302 whitespace-delimited words, leaving 1,698 below the 10,000-word ceiling.
+- Markdown count before `References`: 8,257 whitespace-delimited words, leaving 1,743 below the 10,000-word ceiling.
 - APA Word and PDF exports: 43 rendered pages, three tables, three figures, and three correctly oriented sections.
 - Full-resolution visual inspection: all 43 pages pass; exhibits are legible and unclipped.
 - ZIP integrity: pass.
