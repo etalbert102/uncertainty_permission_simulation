@@ -267,7 +267,7 @@ Policies, scenarios, seeds, outcomes, contrasts, and analysis rules were frozen 
 
 The core design crossed five factors:
 
-- *Nominal initiation load* `L`: 0.60, 0.95, or 1.20. This factor controls how tightly the 80 cases arrive, not observed utilization. With `k` = 2 reviewers and mean review-service demand `s/2` (where `s` is the uniform service scale), the initiation window was `Ns/(2kL)`. Higher load compressed initiation, while routing still determined actual review demand.
+- *Nominal initiation load* `L`: 0.60, 0.95, or 1.20. This factor controls how tightly the 80 cases arrive, not observed utilization. With `N` = 80 cases, `k` = 2 reviewers, and mean review-service demand `s/2` (where `s` is the uniform service scale), the initiation window was `Ns/(2kL)`. Higher load compressed initiation, while routing still determined actual review demand.
 - *Missing-evidence probability:* 0.10, 0.30, or 0.50.
 - *Access-barrier probability:* 0.10, 0.30, or 0.50.
 - *Retrieval success:* 0.35 or 0.85.
@@ -277,11 +277,11 @@ Reproducible draws from a uniform distribution (`U[0,1)`) generated binary event
 
 The 108 families, combined with five policies and 30 paired replications, produced 16,200 core runs and 1,296,000 case-policy trajectories. Load was a designed input, not measured utilization or an estimated threshold. The frozen manifest fixed 3,240 family-replication seeds per suite.
 
-Monte Carlo standard error (MCSE) measures uncertainty caused by using a finite number of simulation replications. The targets were 0.05 for rates and 0.06 for paired differences; all cells met them at 30 replications. A separate 16,200-run sensitivity analysis doubled the retrieval-latency scale from 10 to 20 days. It tests routing and queue timing, not acquisition failure or deadline expiry.
+Monte Carlo standard error (MCSE) measures uncertainty caused by using a finite number of simulation replications. The prespecified maximum MCSEs were 0.05 for rates (five percentage points) and 0.06 for paired differences (six points); all applicable cells met those thresholds at 30 replications. A separate 16,200-run sensitivity analysis doubled the retrieval-latency scale from 10 to 20 days. It tests routing and queue timing, not acquisition failure or deadline expiry.
 
 ### 5.4 Outcomes and comparisons
 
-Every initiated case ended in exactly one decision state: supported progression, unsupported progression, evidence requested after review, unresolved hold, or open before action at cutoff. Unsupported progression covered both progression outside `P_robust` and progression without required timely authorization. It was split into three exclusive components (evidence-only, authorization-only, and joint) so that evidentiary failures and review failures stay separate. The primary unresolved outcome combined requests, holds, and cases still open before action. A second partition recorded whether a case entered the recovery path after supported progression, after unsupported progression, or not at all.
+Every initiated case ended in exactly one decision state: supported progression, unsupported progression, evidence requested after review, unresolved hold, or open before action at cutoff. Unsupported progression covered both progression outside `P_robust` and progression without required timely authorization. It was split into three exclusive components (evidence-only, authorization-only, and joint) so that evidentiary failures and review failures stay separate. The primary unresolved outcome combined evidence requests, holds, and cases still open before action. A second partition recorded whether a case entered the recovery path after supported progression, after unsupported progression, or not at all.
 
 Timely review completion used review requests as its denominator and was null when no request existed. For U3, sequential fields recorded whether a response supplied enough evidence, whether retrieval was requested and succeeded, whether evidence remained unresolved after retrieval, whether the case entered review, and whether it ended with a request or a hold. Review could request evidence but could not authorize unsupported progression, and the model contains no response cycle after that request. Review completion therefore measures queue performance and changes the label of the unresolved state, not evidentiary resolution. Gate safety tested whether an applicable gate blocked progression while prerequisites remained unmet.
 
@@ -330,7 +330,7 @@ Relative to U0, U3 added 1.096 interaction events per initiated case (family ran
 
 Doubling retrieval latency left the central pattern unchanged. U3 and U0 still produced zero unsupported progression, U3's unresolved rate remained 17.1%, and its stage proportions differed from the core values by less than 0.4 percentage points. Full sensitivity estimates appear in the supplement.
 
-Thus, U0, U2C, and U3 avoided unsupported progression in the model, but with different operational consequences. U0 left more cases unresolved, U2C accumulated holds when review timed out, and U3 resolved more cases while adding interaction and agency-workload events.
+Thus, U0, U2C, and U3 avoided unsupported progression in the model, but with different operational consequences. U0 left more cases unresolved, U2C accumulated holds when review timed out, and U3 moved more cases to supported progression while adding interaction and agency-workload events.
 
 **Figure 3**
 
@@ -365,7 +365,7 @@ Table 3 reports the main quantities, including a non-overlapping breakdown of fa
 
 The formal permission rule organizes three supporting analytical layers. The controlled representation test shows that changing what the workflow sees can change routing without changing the underlying evidence. The Robodebt application shows that improved notice and access can leave an upstream permission defect intact. The simulation shows how often the modeled workflow reaches its timeout branches across the designed conditions, and how information acquisition changes where unresolved cases accumulate while adding interactions and agency work. Together, these findings motivate a diagnostic that follows one action from evidence and representation through permission, review, execution, contestability, and restoration.
 
-The protocol follows one action with real consequences through representation, routing, review, execution, contestability, and restoration. It reports each finding, missing input, transition, intervention, owner, and tradeoff separately. Documents establish process structure, deterministic traces establish event order, and simulation addresses timing and shared resources. When a required input is missing, the protocol returns `unassessable` and names it. The appendix provides implementation fields and worksheets.
+The protocol reports each finding, missing input, transition, intervention, owner, and tradeoff separately. Documents establish process structure, deterministic traces establish event order, and simulation addresses timing and shared resources. When a required input is missing, the protocol returns `unassessable` and names it. The supplementary material provides implementation fields and worksheets.
 
 ### 7.2 Step 1: map transformations and ownership
 
