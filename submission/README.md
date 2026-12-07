@@ -18,7 +18,7 @@ Do not attach the optional technical appendix unless the editors request it. The
 - Complete the author-only confirmations in [AUTHOR_CONFIRMATIONS.md](AUTHOR_CONFIRMATIONS.md). Do not attach that checklist.
 - Confirm that the attachment names, title, author name, affiliation, and correspondence address are correct.
 - Open both attachments from the final email draft and check the first page, Table 3, all three figures, references, and final page.
-- After the final manuscript commit, create a versioned submission release and confirm that its page and attached source archive resolve while logged out.
+- Confirm that [release v1.0.1](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.1), its attached manuscripts, and its source archive resolve while logged out.
 - Send before December 18, 2026, and retain the sent email and attachments as the submission record.
 
 ## Style status
