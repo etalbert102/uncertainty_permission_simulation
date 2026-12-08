@@ -687,6 +687,7 @@ def export(source: Path, output: Path):
     table3_section_started = False
     current_list_kind = None
     current_list_num_id = None
+    add_space_before_next_body_paragraph = False
 
     with tempfile.TemporaryDirectory(prefix="apa_docx_figures_") as temp_name:
         temp_dir = Path(temp_name)
@@ -795,6 +796,8 @@ def export(source: Path, output: Path):
                     3: "Core simulation quantities and fail-open failure partition",
                 }
                 set_table_description(table, descriptions[current_table_number])
+                if current_table_number == 2:
+                    add_space_before_next_body_paragraph = True
                 continue
 
             if stripped.startswith("*Note.*"):
@@ -837,6 +840,9 @@ def export(source: Path, output: Path):
                 new_section(doc, "table3")
                 table3_section_started = True
             paragraph = doc.add_paragraph(style=style)
+            if add_space_before_next_body_paragraph:
+                paragraph.paragraph_format.space_before = Pt(8)
+                add_space_before_next_body_paragraph = False
             add_markdown_runs(paragraph, stripped)
             if re.match(r"^Figure [123] (previews|contrasts|visualizes)\b", stripped):
                 paragraph.paragraph_format.keep_with_next = True

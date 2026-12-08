@@ -117,7 +117,7 @@ tools/                Public verification utilities outside the scientific freez
 
 ## Reuse and citation
 
-The repository is released under the [MIT License](LICENSE). Citation metadata are provided in [CITATION.cff](CITATION.cff). [Release v1.0.0](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.0) preserves the first public package; [release v1.0.1](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.1) preserves the initial submission package; [release v1.0.2](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.2) incorporates the final availability correction; release v1.0.3 clarifies the method's practical use and consolidates repeated scope qualifications.
+The repository is released under the [MIT License](LICENSE). Citation metadata are provided in [CITATION.cff](CITATION.cff). [Release v1.0.0](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.0) preserves the first public package; [release v1.0.1](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.1) preserves the initial submission package; [release v1.0.2](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.2) incorporates the final availability correction; [release v1.0.3](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.3) clarifies the method's practical use and consolidates repeated scope qualifications; [release v1.0.4](https://github.com/etalbert102/uncertainty_permission_simulation/releases/tag/v1.0.4) corrects the spacing below Table 2 without changing the manuscript text or analysis.
 
 ## Historical status language
 
