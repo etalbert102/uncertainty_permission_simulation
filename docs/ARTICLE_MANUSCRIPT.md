@@ -8,7 +8,13 @@ Correspondence: etalbert102@gmail.com
 
 ## Abstract
 
-AI-generated classifications, summaries, and recommendations can route cases, assign review, start deadlines, and permit action. The question is what an automated workflow may do when the evidence behind a decision weakens. This article proposes *robust permission* as an operational test. When evidence becomes less detailed, it should not newly enable an exact action unless every finer evidence state allowed by the declared assumptions independently supports that action. Each such finer state is an *admissible refinement*. If an action must wait for review, the workflow must withhold it automatically, the reviewer must authorize that exact action, and the executing system must recheck support before acting. The article applies this test to the documented process behind Australia's Robodebt social-security debt scheme. A simulation whose design was frozen before the results were inspected then estimates how often limited review capacity triggers timeout rules. Across 108 designed scenario families with every potential progression routed to review, the review queue missed its 14-day window for 4%–88% of initiated cases (mean 47.6%). A fail-open rule, which releases a case when review times out, turned every miss into progression: 10.5% of initiated cases had sufficient evidence but lacked timely authorization, and 37.2% lacked both. Information-first handling, which seeks evidence before deciding, reduced unresolved non-progression (cases held, awaiting requested evidence, or still open) by 59.4 percentage points relative to conservative holding, while adding interaction and workload events. These figures describe designed scenarios, not Robodebt or another real population, and do not rank the policies. The workflow-level permission test is the main contribution. Robodebt shows how to apply it. The simulation measures how often capacity and timeout rules activate across the designed conditions, and a five-step protocol turns the test into a tool for use before deployment.
+AI-generated classifications, summaries, and recommendations can route cases, assign review, start deadlines, and permit action. When evidence becomes less detailed, a workflow may gain permission to act even though the remaining evidence cannot support the exact action. This article proposes *robust permission*: weaker evidence may not newly enable automatic progression unless every finer evidence state allowed by the declared assumptions independently supports that action. If review is required, the workflow must withhold the action, the reviewer must authorize that exact action, and the executing system must recheck support before acting.
+
+The article formalizes the test and applies it to the documented Online Compliance Intervention process in Australia's Robodebt scheme. The mapping shows how an annual income total, converted into imputed fortnightly values, could permit a debt excluded by another income pattern with the same total. Under the study's specification, the averaging rule therefore fails the test at the rule level.
+
+A discrete-event simulation frozen before results inspection estimates how often finite review capacity activates timeout rules. Across 108 designed scenario families with every potential progression routed to review, the queue missed its 14-day window for 4%–88% of initiated cases (mean 47.6%). A fail-open rule turned every miss into progression: 10.5% of initiated cases had sufficient evidence but no timely authorization, and 37.2% had neither. Information-first handling reduced the share of cases left unresolved without progression by 59.4 percentage points relative to conservative holding while adding interaction and agency-workload events.
+
+These are designed-scenario results, not estimates of Robodebt or another real population, and they do not rank the policies. The workflow-level permission rule is the primary contribution. A five-step predeployment protocol helps teams trace a consequential action from evidence to execution, test what lost detail permits, stress review under load, and assign repairs to named owners.
 
 *Keywords:* automated decision-making, human oversight, uncertainty, discrete-event simulation, Robodebt
 
@@ -20,7 +26,7 @@ A defensible abstraction (an accurate category, total, or summary) can remove th
 
 Australia's Robodebt scheme shows the problem concretely. Centrelink income-support payments depended on income in each fortnight, while matched Australian Taxation Office (ATO) data supplied an employer-reported income total and a broad employment period. Under the Online Compliance Intervention (OCI) process examined here, Centrelink sent a notice asking the recipient to confirm or correct the employment details. If the recipient did not respond by the deadline, the system divided the total evenly across the employment period, treated the resulting amounts as fortnightly income, recalculated entitlement, and could issue a debt notice and begin recovery (Commonwealth Ombudsman, 2017, paras. 1.17–1.29, Appendix B; Deloitte, 2023c).
 
-That conversion supplied detail the source data did not contain. Suppose the recipient earned all of the income in fortnights when no benefit was paid. The annual total is accurate, but averaging moves some of that income into fortnights when the recipient did receive a benefit. Under the study's period-specific support rule, the created values can permit a debt that the actual income pattern would not support. Section 4 develops this counterexample as a test of the averaging rule, not a finding about any historical debt.
+That conversion supplied detail the source data did not contain. Suppose the recipient earned all of the income in fortnights when no benefit was paid. The annual total is accurate, but averaging moves some of that income into fortnights when the recipient did receive a benefit. Under the study's period-specific support rule, the created values can permit a debt that the actual income pattern would not support. Section 4 uses this counterexample to test the averaging rule.
 
 The case supplies a documented chain from source evidence through representation, deadline, debt action, recovery, and reassessment. Before deployment, an organization can test the same chain by varying how an output is represented, observing what downstream rules permit, and stressing the review gate under expected and adverse load.
 
@@ -28,11 +34,13 @@ This paper calls the set of actions a workflow makes automatically available its
 
 ### 1.2 Why nominal review is insufficient
 
-A review field alone provides no protection. The gate may fail open, come after the action, or control the wrong action. Effective review requires four things. The case must reach a reviewer before automatic progression, and the reviewer must see evidence bearing on the exact action. The reviewer must also have authority to stop or modify that action and must decide while intervention is still possible. The workflow must enforce that dependency. The formal model calls this condition `ReviewEffective`. A separate question, *timely supported service* (a supported outcome reached by the stated deadline), is not estimated here. Capacity and timeout rules matter because they decide what the workflow does when review is still unfinished.
+A review field alone provides no protection. The gate may fail open, come after the action, or control the wrong action. Effective review requires four things. The case must reach a reviewer before automatic progression, and the reviewer must see evidence bearing on the exact action. The reviewer must also have authority to stop or modify that action and must decide while intervention is still possible. The workflow must enforce that dependency. The formal model calls this condition `ReviewEffective`. Capacity and timeout rules matter because they decide what the workflow does when review is still unfinished.
 
-### 1.3 Study design and evidence architecture
+### 1.3 Predeployment use and evidence architecture
 
-The primary contribution is the formal permission test. Four supporting layers serve different purposes. A controlled representation test uses a matched pair to demonstrate how representation alone can change permission. Robodebt supplies a documented institutional application. The simulation measures how often review capacity and timeout rules trigger the resulting consequences. The protocol shows how to run the diagnostic before deployment.
+Teams deciding whether to deploy or materially change an automated workflow need to know what the workflow may do when evidence loses detail and whether review can still stop the action. The procedure developed here produces an action trace, a permission finding, a review-capacity test, and a named owner for each proposed repair. Together, those records show what the workflow permits automatically, what requires more evidence or review, and who owns the next repair.
+
+The primary scholarly contribution is the formal permission test. Four supporting layers serve different purposes. A controlled representation test uses a matched pair to demonstrate how representation alone can change permission. Robodebt supplies a documented institutional application. The simulation measures how often review capacity and timeout rules trigger the resulting consequences. The protocol shows how to run the diagnostic before deployment.
 
 Figure 1 previews the evidence-to-action chain that serves as the unit of analysis, together with the five diagnostic steps developed in Section 7.
 
@@ -74,9 +82,9 @@ These conditions define a workflow vulnerability. Showing exploitation would als
 
 The controlled test holds everything fixed except what the downstream workflow sees: the same synthetic case, stored model output, policy, routing rule, process state, reviewer resource, clock, and random draws. One arm displays low confidence, provenance, and a policy-material alternative. The other displays only a defensible broad category. The first arm pauses for information gathering and fail-closed review; the second proceeds to routine handling.
 
-In formal terms, the preservation arm retains alternatives, confidence, unresolved status, and provenance. The fallback arm remains compatible with both alternatives but hides the distinction that the routing rule uses. The pair therefore establishes a change in routing and automatic availability, not action taken or harm caused. Its runnable safety test case appears in the supplement.
+In formal terms, the preservation arm retains alternatives, confidence, unresolved status, and provenance. The fallback arm remains compatible with both alternatives but hides the distinction that the routing rule uses. The pair isolates the representation-driven change in routing and automatic availability. Its runnable safety test case appears in the supplement.
 
-Two controls mark the boundary. If the output contains no policy-material alternative, changing the representation leaves routing unchanged. If the safeguard does not depend on representation, both arms keep scrutiny. Because the test holds evidence fixed and excludes evidence-refinement comparison, F1 is not applicable. The test isolates representation suppression; it is a constructed mechanism test, not an estimated effect or an independent empirical study. The simulation separately estimates timeout frequency and timely review completion; other conditions of effective review require separate evidence.
+Two controls mark the boundary. If the output contains no policy-material alternative, changing the representation leaves routing unchanged. If the safeguard does not depend on representation, both arms keep scrutiny. Because the test holds evidence fixed, F1's evidence-refinement test does not apply. The simulation separately estimates timeout frequency and timely review completion.
 
 ### 2.3 Literature and the paper's contribution
 
@@ -84,7 +92,9 @@ The formal problem begins with an established distinction between more- and less
 
 Work on selective classification moves uncertain predictions to a reject option instead of forcing a classification (El-Yaniv & Wiener, 2010; Franc & Průša, 2019), and uncertainty-communication research shows that what decision makers see affects how they interpret and use an output (Prabhudesai et al., 2023). Yet abstention or a warning at the model boundary does not by itself constrain the surrounding workflow. A downstream process may hide the uncertainty, reroute the case, or convert nonresponse into action. Recent studies come closer to that transition. Anyabolu et al. (2026) make uncertainty-to-action bindings explicit; Liao et al. (2026) test whether source authority changes agent action selection; and Lin et al. (2026) examine failures across an evidence-to-action chain. The controlled representation test in this study builds on that work by holding the evidence and output fixed, changing only what the workflow preserves, and observing whether automatic permission changes.
 
-Once progression depends on review, review must bind the action. Green (2022) argues that a human-oversight requirement does not establish effective control, and Sterz et al. (2024) examine the conditions under which oversight can work. Hardy (2026) separates observation, interpretation, challenge, intervention, and recovery, which helps show why a visible reviewer or an appeal label is insufficient. Automation bias creates a further reason to distinguish human presence from independent control (Alon-Barkat & Busuioc, 2023). Public-administration research locates these problems in organizational rules, discretion, and governance rather than in a reviewer alone (Roehl, 2023; Roehl & Hansen, 2024; Sztandar-Sztanderska, 2026). Contestability also depends on whether people can reach and use a challenge process (Landau et al., 2024), while administrative-burden research shows that obtaining records and navigating procedures can shift work and cost onto affected people (Bennett et al., 2026; Moynihan et al., 2015). The model therefore separates a gate that blocks, a review that can alter the exact action, timely supported service, and later correction and restoration.
+Once progression depends on review, the reviewer must be able to control the exact action. Green (2022) argues that a human-oversight requirement does not establish effective control, and Sterz et al. (2024) examine the conditions under which oversight can work. Hardy (2026) separates observation, interpretation, challenge, intervention, and recovery. Automation bias provides another reason to distinguish a visible human from independent control (Alon-Barkat & Busuioc, 2023). These accounts support separate tests for a blocking gate and for review that can change an action before it occurs.
+
+Control also depends on the organization around the reviewer. Public-administration research locates oversight in rules, discretion, and governance (Roehl, 2023; Roehl & Hansen, 2024; Sztandar-Sztanderska, 2026). Contestability depends on whether people can reach and use a challenge process (Landau et al., 2024), while obtaining records and navigating procedures can shift work and cost onto affected people (Bennett et al., 2026; Moynihan et al., 2015). The model therefore keeps gate safety, effective review, timely supported service, correction, and restoration separate.
 
 Action-binding review can still fail through scarcity. Little's (1961) queueing relation connects arrivals, waiting, and work in process. More recent human-AI service models examine deferral, admission, scheduling, and automation when human capacity is congested (Lykouris & Weng, 2025; Montanari et al., 2026; Wang & Rachev, 2026). Deng (2026) likewise treats automation as an authorization decision constrained by evidence freshness and review workload. Those studies make capacity part of the automation decision. The simulation here asks a different but complementary question: with the gate and timeout rule held fixed, how often does finite capacity activate the timeout branch, and where do cases then accumulate? This design keeps gate safety separate from timely service and exposes the consequence chosen for unfinished review.
 
@@ -92,7 +102,7 @@ System-safety and AI-governance work supplies the broader unit of analysis. Leve
 
 Robodebt scholarship provides the institutional test. Carney (2019) analyzes the scheme's rule-of-law failures, and Rinta-Kahila et al. (2022) explain its system destructiveness. Their accounts establish why the process cannot be understood as an isolated calculation error. The application below asks a narrower formal question of the public process record: could aggregate income support the exact debt action under every admissible period-level refinement? It then asks whether later improvements to access, notice, and review changed that permission result. Robodebt thus tests whether the formal distinction between better procedure and repaired permission identifies something consequential in a documented administrative process.
 
-Taken together, the literature supplies the paper's component ideas: evidence ordering, abstention, uncertainty-to-action binding, effective control, congestion, contestability, and system-level governance. The contribution claimed here is their joint specification around one workflow rule: losing decision-relevant information must not add automatic progression unless the added action remains independently supported or receives effective, action-binding authorization. The formal model states that rule, the Robodebt application tests it against a documented process, and the simulation measures what fixed review and timeout designs do under finite capacity.
+Across these literatures, the unresolved problem is how a workflow should bind automatic action when evidence loses detail and review operates under finite capacity. This paper answers with one rule: losing decision-relevant information must not add automatic progression unless the action remains independently supported or receives effective, action-binding authorization. The formal model states the rule, the Robodebt application tests it against a documented process, and the simulation measures what fixed review and timeout designs do under finite capacity.
 
 ### 2.4 Research questions and results that would weaken the contribution
 
@@ -128,13 +138,13 @@ An annual total or a broad category may be accurate yet lose the type, provenanc
 
 ### 3.3 Authority, permission, and action
 
-The model keeps three objects apart. *Formal authority* `L(q)` is the set of actions authorized in process state `q`. Historical claims about authority require an authoritative source; hypothetical models must declare and label their assumptions. *Automatic functional permission* `P_auto(e,q,t)` is the full set of actions the operating workflow can execute without a new effective review or external authorization. *Executed action* `X(c,t)` records what actually happened. Permission therefore proves neither execution nor legality, and faithful implementation does not prove independent evidentiary support.
+Before testing whether evidence supports an action, the model separates three questions: What is the institution formally authorized to do? What will the operating workflow allow automatically? What action actually occurs? Historical claims about formal authority require an authoritative source; hypothetical models must declare and label their assumptions. *Automatic functional permission* is the set of actions the workflow can execute without new effective review or external authorization. An *executed action* is what actually happened in a particular case. Permission therefore proves neither execution nor legality, and faithful implementation does not prove independent evidentiary support.
 
 Each action is identified by its target, parameters, timing, consequence, reversibility, authority condition, and rule version, and is classified as progression, constraint, information, or restoration. A separate evaluation specification, independent of the preferred result, supplies materiality, refinements, support rules, comparison fields, review conditions, and restoration obligations. The workflow reevaluates support and permission after any material change in evidence, representation, time, process state, policy, or rule version. An institution must also assign an owner responsible for the specification's adequacy and enforcement.
 
 ### 3.4 Robust permission and safe fallbacks
 
-*Robust permission* is the set of progression actions that are independently supported under every admissible refinement:
+For less-informative evidence `e_less`, process state `q`, and time `t`, *robust permission* is the set of progression actions independently supported under every admissible refinement:
 
 `P_robust(e_less,q,t) = intersection of J_progress(e_more,q,t) over e_more in Ref(e_less)`,
 
@@ -142,13 +152,13 @@ where `J_progress(e_more,q,t)` is the set of progression actions that the indepe
 
 In plain language, the intersection keeps an action only if every admissible finer evidence state supports it.
 
-*F1* passes when every progression action automatically permitted under `e_less` belongs to `P_robust`. A minimal passing workflow holds the case and requests records without permitting new progression. A minimal failure occurs when an annual total enables an exact action (for example, a debt notice with a specified target and amount derived from imputed period values) but one admissible period-specific refinement fails the independent support rule for that action. Workflow consistency cannot manufacture support, because the evaluation rule is separate from the permission rule and independent of the preferred result.
+*F1* compares automatic permission with that robust set. It passes when every progression action automatically permitted under the same `e_less`, `q`, and `t` belongs to `P_robust(e_less,q,t)`. A minimal passing workflow holds the case and requests records without permitting new progression. A minimal failure occurs when an annual total enables an exact action (for example, a debt notice with a specified target and amount derived from imputed period values) but one admissible period-specific refinement fails the independent support rule for that action. Workflow consistency cannot manufacture support, because the evaluation rule is separate from the permission rule and independent of the preferred result.
 
 *F2* tests whether a proposed constraint or information action is a safe fallback. It compares the action with an explicit hold from the same initial state, cohort, and inputs fixed outside the policy. If the action consumes shared resources or changes another case's queue, deadline, or timeout, the comparison expands to the affected system. The fallback fails if it releases unsupported progression, lacks required authorization, or cannot be reversibly constrained.
 
 ### 3.5 Review, service, contestability, and restoration
 
-*F3* governs progression that is withheld from automatic action pending review. It has two levels. `GateSafe` asks whether the configured dependency blocks action while prerequisites remain unmet. `ReviewEffective` additionally requires timely surfacing, evidence bearing on the exact action, an authorized reviewer with stopping power, an enforced dependency, completion while intervention is still possible, and a recorded decision. *Service* is a separate question: did the process reach a supported outcome by its deadline? A gate can remain safe while review and service both fail.
+*F3* separates a blocking gate from effective review. `GateSafe` asks whether the configured dependency blocks action while prerequisites remain unmet. `ReviewEffective` also requires timely surfacing, evidence bearing on the exact action, an authorized reviewer with stopping power, an enforced dependency, completion while intervention is still possible, and a recorded decision. *Service* is a separate question: did the process reach a supported outcome by its deadline? A gate can remain safe while review and service both fail.
 
 The reviewer's authorization binds the exact action, case, evidence and rule versions, conditions, and expiry. At execution, the system must check again that the evidence still supports the action and that the authorization still applies. Notice, a reviewer label, a stale decision, post-action reassessment, or authorization of a different action instance does not satisfy F3.
 
@@ -165,11 +175,11 @@ Correcting the recorded decision does not automatically restore recovery status,
 
 ### 3.6 Formal result and remaining empirical work
 
-The formal model answers the first research question under the proposed standard. F1 passes when automatic progression under coarser evidence stays inside the robust set, and one valid excluding refinement proves failure. A pass requires sound coverage, fixed comparison rules, unambiguous action identity, and an independently specified support rule. The model does not prove that every institution should adopt the standard.
+The formal model answers the first research question under the proposed standard. F1 passes when automatic progression under coarser evidence stays inside the robust set, and one valid excluding refinement proves failure. A pass requires sound coverage, fixed comparison rules, unambiguous action identity, and an independently specified support rule.
 
 The remaining work applies and operationalizes that answer. Section 4 tests whether Robodebt's documented averaging rule permits an exact action excluded by an admissible refinement. Sections 5 and 6 address the second and third research questions: whether a configured gate blocks progression, how often review finishes in time, and where cases, interactions, workload, and recovery-path entry move under the tested interventions.
 
-A simple capacity bound motivates the second question. Over the same period, if backlog plus arriving review demand is `D` workload units and available service is `C`, at least `max(0,D−C)` units cannot finish. Put simply, work exceeding available capacity must remain unfinished. The bound cannot say which cases enter review after engagement and retrieval, when their deadlines fall, or where they accumulate. Nor can the definitions determine whether information acquisition changes unresolved cases, interactions, workload, or entry into recovery. The simulation supplies those paths and estimates their frequency across the tested parameter grid.
+A simple capacity bound motivates the second question. Over the same period, if backlog plus arriving review demand is `D` workload units and available service is `C`, at least `max(0,D−C)` units cannot finish. Put simply, work exceeding available capacity must remain unfinished. Which cases enter review after engagement and retrieval, when their deadlines fall, where they accumulate, and how information acquisition changes their paths depend on the process dynamics. The simulation represents those paths and estimates their frequency across the tested parameter grid.
 
 ## 4. Robodebt as a Documented Process Application
 
@@ -177,7 +187,7 @@ A simple capacity bound motivates the second question. Over the same period, if 
 
 This article examines the OCI phase of Robodebt. A matched discrepancy started the process; it did not itself establish a debt. Centrelink asked the recipient to confirm or correct the employment record. A response could supply the missing pay-period detail or route the case to an officer. After nonresponse, OCI could create fortnightly income values by averaging the ATO total, use those values to calculate a debt, issue a debt notice, and begin recovery. Later evidence could trigger reassessment.
 
-The sequence separates source evidence from values created by the workflow. An employer-income total can be accurate while the distribution of that income across fortnights remains unknown. OCI filled that gap with an even distribution and allowed the constructed values to support later action. Robodebt therefore has the evidence-to-action structure that the model addresses. Because the framework was developed with knowledge of the case, Robodebt illustrates and stress-tests the framework rather than independently validating it. Policy intent, legal interpretation, incentives, and risks from weak evidence may also explain the process and its effects.
+The sequence separates source evidence from values created by the workflow. An employer-income total can be accurate while the distribution of that income across fortnights remains unknown. OCI filled that gap with an even distribution and allowed the constructed values to support later action. Robodebt therefore supplies the documented process structure for applying and stress-testing the framework. Policy intent, legal interpretation, incentives, and risks from weak evidence may also explain the process and its effects.
 
 ### 4.2 Sources and application validity
 
@@ -219,13 +229,13 @@ Figure 2 contrasts the documented early OCI pathway with the enhanced repair bun
 
 ### 4.5 What the documents establish and what the study supplies
 
-The documents establish the process inputs and transitions: an employer-income total and broad employment period, averaging into fortnightly values after nonresponse, the response deadline, and the sequence from calculation through notice, possible recovery, and reassessment. They also record the agency's statement that receipt and nonresponse were required before collector referral; enforcement in individual cases is not established. They do not define when evidence supports an exact action, prove that an officer route constituted effective review, or show that reassessment restored every consequence.
+The documents establish the process inputs and transitions: an employer-income total and broad employment period, averaging into fortnightly values after nonresponse, the response deadline, and the sequence from calculation through notice, possible recovery, and reassessment. They also record the agency's statement that collector referral required receipt and nonresponse. Effective review and complete restoration require additional evidence.
 
-The study supplies those analytical criteria. Supported fortnight-specific income and working dates define the finer states; values created by averaging remain typed as imputed. The study identifies debt calculation, notice, recovery, hold, and evidence request as distinct actions and supplies the support rule, materiality judgment, action identity, and admissible refinements used for F1. It likewise supplies the F4 test for material surfacing and the F5 requirement to define both the baseline to restore and the observation period. Under that specification, the same-total counterexample establishes a rule-level F1 failure. The result is the study's application of its proposed standard, not a verdict supplied by the historical sources or a finding about an individual debt.
+The study supplies those analytical criteria. Supported fortnight-specific income and working dates define the finer states; values created by averaging remain typed as imputed. The study identifies debt calculation, notice, recovery, hold, and evidence request as distinct actions and supplies the support rule, materiality judgment, action identity, and admissible refinements used for F1. It likewise supplies the F4 test for material surfacing and the F5 requirement to define both the baseline to restore and the observation period. Under the proposed standard, the same-total counterexample establishes a rule-level F1 failure.
 
 ### 4.6 Transition to simulation
 
-The formal rule says what should happen when review is incomplete; the simulation estimates how often finite capacity creates that condition. Because historical numerical distributions are unavailable, the experiment compares specified policy alternatives across a declared parameter grid. Its five policies compare conservative holding, automatic progression, fail-closed and fail-open review, and agency-assisted information acquisition. None represents a historical Robodebt policy.
+The formal rule says what should happen when review is incomplete; the simulation estimates how often finite capacity creates that condition. Because historical numerical distributions are unavailable, the experiment compares five specified alternatives across a declared parameter grid: conservative holding, automatic progression, fail-closed and fail-open review, and agency-assisted information acquisition.
 
 ## 5. Dynamic Simulation Methods
 
@@ -259,7 +269,7 @@ Table 2 compares five specified policy alternatives.
 
 Two contrasts carry the substantive analysis. *U2O−U2C* isolates the consequence of unfinished review because both policies share the same review machinery. *U3−U0* compares assisted engagement, evidence retrieval, and unresolved-case review as a bundle with conservative holding. *U1−U0* is an implementation control: it checks that imputation and progression remain distinct from evidence-based holding rather than estimating a policy effect.
 
-U2C and U2O send every potential progression to review, including cases with sufficient period evidence. Supported and unresolved cases therefore consume the same modeled review service, and supported cases can time out without authorization. This universal-review design tests whether review remains action-binding under load. Its activation rates do not describe a gate that reviews only unresolved evidence, a variant the study did not simulate.
+U2C and U2O send every potential progression to review, including cases with sufficient period evidence. Supported and unresolved cases therefore consume the same modeled review service, and supported cases can time out without authorization. This universal-review design tests whether review remains action-binding under load. The reported activation rates apply to that design; an unresolved-only review gate remains untested.
 
 ### 5.3 Frozen scenario design and execution
 
@@ -275,9 +285,9 @@ The core design crossed five factors:
 
 Reproducible draws from a uniform distribution (`U[0,1)`) generated binary events and random event times. The model kept the 21-day response deadline and used a 14-day review window. The frozen configuration specifies notice, assistance, retrieval, recovery, correction, reassessment, restoration, and the day-650 cutoff, and stores the complete values and provenance records.
 
-The 108 families, combined with five policies and 30 paired replications, produced 16,200 core runs and 1,296,000 case-policy trajectories. Load was a designed input, not measured utilization or an estimated threshold. The frozen manifest fixed 3,240 family-replication seeds per suite.
+The 108 families, combined with five policies and 30 paired replications, produced 16,200 core runs and 1,296,000 case-policy trajectories. The frozen manifest fixed 3,240 family-replication seeds per suite.
 
-Monte Carlo standard error (MCSE) measures uncertainty caused by using a finite number of simulation replications. The prespecified maximum MCSEs were 0.05 for rates (five percentage points) and 0.06 for paired differences (six points); all applicable cells met those thresholds at 30 replications. A separate 16,200-run sensitivity analysis doubled the retrieval-latency scale from 10 to 20 days. It tests routing and queue timing, not acquisition failure or deadline expiry.
+Monte Carlo standard error (MCSE) measures uncertainty caused by using a finite number of simulation replications. The prespecified maximum MCSEs were 0.05 for rates (five percentage points) and 0.06 for paired differences (six points); all applicable cells met those thresholds at 30 replications. A separate 16,200-run sensitivity analysis doubled the retrieval-latency scale from 10 to 20 days while holding retrieval success and deadlines fixed.
 
 ### 5.4 Outcomes and comparisons
 
@@ -285,13 +295,13 @@ Every initiated case ended in exactly one decision state: supported progression,
 
 Timely review completion used review requests as its denominator and was null when no request existed. For U3, sequential fields recorded whether a response supplied enough evidence, whether retrieval was requested and succeeded, whether evidence remained unresolved after retrieval, whether the case entered review, and whether it ended with a request or a hold. Review could request evidence but could not authorize unsupported progression, and the model contains no response cycle after that request. Review completion therefore measures queue performance and changes the label of the unresolved state, not evidentiary resolution. Gate safety tested whether an applicable gate blocked progression while prerequisites remained unmet.
 
-Interaction events count responses and assistance requests. Agency-workload events count completed assistance, retrieval requests, reviews, and reassessments. Both are event counts; effort and welfare remain unmodeled. Recovery-path entry records where cases entered recovery after supported or unsupported progression, while harm requires a separate measure. The policies also lack comparable events for final resolution and complete restoration.
+Interaction events count responses and assistance requests. Agency-workload events count completed assistance, retrieval requests, reviews, and reassessments. These frequency measures do not convert events into effort, welfare, or harm. Recovery-path entry records whether cases entered recovery after supported or unsupported progression. Final resolution and complete restoration require additional outcomes.
 
 We report differences between policies run on the same cases, 95% intervals based on MCSE, family ranges, and means that give every designed family equal weight. MCSE measures precision from the finite number of runs; the mean assumes no real-world scenario distribution.
 
 ### 5.5 Validation, controls, and claim boundary
 
-The U1−U0 validation expectation passed in the enabling fixtures: U1 progressed cases through imputation that U0 held for evidence. This confirms the intended routing distinction; it is not a substantive policy result. Hand traces, replay, conservation checks, five negative controls, routing and execution receipts, and 218 automated checks also passed.
+The U1−U0 validation expectation passed in the enabling fixtures: U1 progressed cases through imputation that U0 held for evidence. This confirms the intended routing distinction. Hand traces, replay, conservation checks, five negative controls, routing and execution receipts, and 218 automated checks also passed.
 
 After the results, reporting repairs corrected an invalid exposure label: the reported −0.594 is the sign-reversed form of the earlier +0.594 under the corrected label. Following informal pre-submission feedback, the repairs also added the failure partition and the evidence-stage fields. They changed no policy, case, random stream, queue, or event. Across 32,400 paired attempts, the repaired and prior outputs had identical cohorts, event details, event order, timestamps, actions, queues, evaluation receipts, and shared outcomes. Both suites reproduced at 30 replications and matched exactly, with no missing or extra identifiers. Adding reported outcomes after seeing the results still creates a risk of selective reporting.
 
@@ -307,15 +317,15 @@ The paired policies shared cases, draws, review requests, and service; only the 
 - 37.2% lacked both evidence and authorization; and
 - none lacked evidence alone.
 
-The evidence-only value is zero by construction, because completed review cannot authorize progression while evidence remains unsupported. Every progression released by a fail-open timeout therefore lacked required authorization, and 37.2% of initiated cases also lacked evidentiary support. These components partition one activation result; they are not additional effects.
+The evidence-only value is zero by construction, because completed review cannot authorize progression while evidence remains unsupported. Every progression released by a fail-open timeout therefore lacked required authorization, and 37.2% of initiated cases also lacked evidentiary support. Together, the components exhaust the single activation result.
 
-Fail-closed review remained gate-safe in every tested family, but blocked cases could remain unresolved. The three load points show activation at sampled conditions; they do not locate a continuous capacity threshold.
+Fail-closed review remained gate-safe in every tested family, but blocked cases could remain unresolved. The three load points locate activation at the sampled conditions; estimating a continuous capacity threshold would require a denser design.
 
 ### 6.2 Information first changes where unresolved cases accumulate
 
 Information-first handling (U3) moved cases out of holding by obtaining evidence while preserving the permission rule. U3 and conservative holding (U0) both preserved the permission boundary but ended in different states. Under U0, 23.4% of initiated cases reached supported progression and 76.6% remained held. Under U3, supported progression rose to 82.9%; 16.2% ended with an evidence request after review, and 0.9% remained held.
 
-Overall, U3 reduced unresolved non-progression by 59.4 percentage points relative to U0 (family range 36.9–81.5 points; MCSE 0.09 points for the equally weighted family mean). This is the only aggregate U3−U0 decision-state contrast.
+The aggregate U3−U0 decision-state contrast was a 59.4 percentage-point reduction in unresolved non-progression (family range 36.9–81.5 points; MCSE 0.09 points for the equally weighted family mean).
 
 The stage accounting shows where U3 cases went:
 
@@ -324,9 +334,9 @@ The stage accounting shows where U3 cases went:
 3. The other 17.1% remained unresolved and entered review.
 4. Timely review moved 16.2% into an evidence-request state, while timeout left 0.9% held.
 
-These are successive stages, not separate estimates of assistance and retrieval effects. Because the model contains no response cycle after the final evidence request, review changes the label of the unresolved state rather than its outcome. Faster review therefore changes little in this design.
+These are successive stages, not separate estimates of assistance and retrieval effects. The model ends at the final evidence request, so review changes the label of the unresolved state rather than its outcome. Faster review therefore changes little in this design.
 
-Relative to U0, U3 added 1.096 interaction events per initiated case (family range 0.860–1.312) and 1.209 agency-workload events (range 0.749–1.728). Recovery-path entry shifted from mostly no entry under U0 to mostly entry after supported progression under U3. These measures record events and entries into recovery; effort, welfare, harm, and resolution remain outside their scope.
+Relative to U0, U3 added 1.096 interaction events per initiated case (family range 0.860–1.312) and 1.209 agency-workload events (range 0.749–1.728). Recovery-path entry shifted from mostly no entry under U0 to mostly entry after supported progression under U3.
 
 Doubling retrieval latency left the central pattern unchanged. U3 and U0 still produced zero unsupported progression, U3's unresolved rate remained 17.1%, and its stage proportions differed from the core values by less than 0.4 percentage points. Full sensitivity estimates appear in the supplement.
 
@@ -363,21 +373,27 @@ Table 3 reports the main quantities, including a non-overlapping breakdown of fa
 
 ### 7.1 What the combined findings require
 
-The formal permission rule organizes three supporting analytical layers. The controlled representation test shows that changing what the workflow sees can change routing without changing the underlying evidence. The Robodebt application shows that improved notice and access can leave an upstream permission defect intact. The simulation shows how often the modeled workflow reaches its timeout branches across the designed conditions, and how information acquisition changes where unresolved cases accumulate while adding interactions and agency work. Together, these findings motivate a diagnostic that follows one action from evidence and representation through permission, review, execution, contestability, and restoration.
+Policy owners, assurance teams, auditors, and system designers can use the protocol before deployment or a material workflow change. Starting with one consequential action, they build a trace of evidence and representations, test what weaker evidence permits, stress review under load, and record interventions, owners, and unresolved questions. The resulting record identifies which actions remain supported, which safeguards fail, and which questions remain unassessable.
+
+The formal permission rule organizes three supporting analytical layers. The controlled representation test shows that changing what the workflow sees can change routing without changing the underlying evidence. The Robodebt application shows that improved notice and access can leave an upstream permission defect intact. The simulation shows how often the modeled workflow reaches its timeout branches across the designed conditions, and how information acquisition changes where unresolved cases accumulate while adding interactions and agency work. Together, these findings support a diagnostic that follows one action from evidence and representation through permission, review, execution, contestability, and restoration.
 
 The protocol reports each finding, missing input, transition, intervention, owner, and tradeoff separately. Documents establish process structure, deterministic traces establish event order, and simulation addresses timing and shared resources. When a required input is missing, the protocol returns `unassessable` and names it. The supplementary material provides implementation fields and worksheets.
 
-### 7.2 Step 1: map transformations and ownership
+### 7.2 Illustrative fixed trace
 
-At each handoff, record the source value; whether it was observed, derived, imputed, disputed, or missing; how it was transformed; where it came from; and who owns it. Find the first point where a policy-relevant distinction disappears or becomes unavailable to someone empowered to act. A repair should preserve those evidence labels, expose disputes, keep transformed values linked to their sources, and assign responsibility.
+The synthetic trace fixes the case, starting aggregate evidence, access state, potential later evidence, process, resources, rules, and draws, and changes only the policy. Under impute and progress, the failed notice runs to the day-21 deadline; the model then imputes period values and progresses on day 22. Information first instead holds the case and requests records on day 1, receives period evidence on day 10, and records a supported outcome on day 15. The trace makes the aggregate-to-period transformation, policy-dependent permission, access failure, and deadline visible. It orients the procedure but does not supply every required input. Because it ends at the supported outcome, assessing recovery and restoration would require additional records, rules, baselines, and observation periods.
 
-### 7.3 Step 2: test what weaker evidence permits
+### 7.3 Step 1: map transformations and ownership
 
-List the exact progression, constraint, information, and restoration actions. For each automatic progression action, record its target, parameters, prerequisites, evidentiary support, default, and timeout. F1 fails when any valid refinement excludes an automatically permitted action. A pass requires showing that the test covered every finer evidence state allowed by the specification. Test each fallback against an explicit hold from the same starting state, adding affected queues and cases when resources are shared. Candidate repairs include narrower permission, evidence acquisition, reversible constraint, effective review, and fail-closed timeout.
+Begin with the source evidence, every representation and transformation consumed downstream, and the responsible role at each handoff. Produce a versioned map that records whether each value was observed, derived, imputed, disputed, or missing; how it changed; where it came from; and who owns it. The map should locate the first point where a policy-relevant distinction disappears or becomes unavailable to someone empowered to act. A repair should preserve those evidence labels, expose disputes, keep transformed values linked to their sources, and assign responsibility.
 
-### 7.4 Step 3: test whether review is operational
+### 7.4 Step 2: test what weaker evidence permits
 
-Replace the label "human review" with operational questions:
+Using the map, list the exact progression, constraint, information, and restoration actions and produce a permission finding for each automatic progression action. Record its target, parameters, prerequisites, evidentiary support, default, and timeout. F1 fails when any valid refinement excludes an automatically permitted action. A pass requires showing that the test covered every finer evidence state allowed by the specification. Test each fallback against an explicit hold from the same starting state, adding affected queues and cases when resources are shared. Candidate repairs include narrower permission, evidence acquisition, reversible constraint, effective review, and fail-closed timeout.
+
+### 7.5 Step 3: test whether review is operational
+
+For each review-gated action, record the gate, the evidence available to the reviewer, the reviewer's stopping authority, the decision deadline, and the execution-time recheck. Replace the label "human review" with operational questions:
 
 - Is the gate configured, and does it block?
 - Does an authorized reviewer receive material evidence and control the exact action?
@@ -385,35 +401,31 @@ Replace the label "human review" with operational questions:
 - Is the authorization still valid at execution?
 - Does the process reach a supported outcome by its service deadline?
 
-Report gate safety, effective review, and timely supported service separately. A fail-closed gate can remain safe while service fails, and a completed review can be stale, unsupported, or nonbinding. Locate the defect in visibility, stopping authority, dependency, timing, the execution-time recheck, or capacity.
+The resulting profile should report gate safety, effective review, and timely supported service separately. A fail-closed gate can remain safe while service fails, and a completed review can be stale, unsupported, or nonbinding. Locate the defect in visibility, stopping authority, dependency, timing, the execution-time recheck, or capacity.
 
-### 7.5 Step 4: stress access, workload, and deadlines
+### 7.6 Step 4: stress access, workload, and deadlines
 
-Choose the lightest method that answers the question: documents for timeout rules, traces for event order, queue calculations for simple capacity questions, and dynamic simulation for shared resources, feedback, or spillovers. If the analysis claims a boundary or threshold, it must say how—and how precisely—it was located.
+Take the process map, access conditions, arrival pattern, service demand, capacity, deadlines, and timeout rules as inputs. Choose the lightest method that answers the question: documents for timeout rules, traces for event order, queue calculations for simple capacity questions, and dynamic simulation for shared resources, feedback, or spillovers. If the analysis claims a boundary or threshold, it must say how—and how precisely—it was located.
 
-Stress access, evidence, arrivals, service demand, capacity, deadlines, and timeouts. Keep gate safety, timely completion, unresolved cases, workload, recovery-path entry, and restoration separate. State what improves, what deteriorates, and what goes unmeasured.
+The output should keep gate safety, timely completion, unresolved cases, workload, recovery-path entry, and restoration separate across the tested conditions. State what improves, what deteriorates, and what goes unmeasured.
 
-### 7.6 Step 5: test contestability and restoration
+### 7.7 Step 5: test contestability and restoration
 
-Test the six elements that "appeal available" often hides: path existence, reliable access, an available opportunity, uptake, completed correction, and restoration of every required consequence. Claims that outcomes occurred, or occurred on time, require a trace or system model with a stated observation period.
+For each contestable action, identify the correction path, access and capacity conditions, observation period, consequences to repair, and baseline for each consequence. Test the six elements that "appeal available" often hides: path existence, reliable access, an available opportunity, uptake, completed correction, and restoration of every required consequence. Claims that outcomes occurred, or occurred on time, require a trace or system model with a stated observation period.
 
-List the consequences to restore and define their baseline before assessing restoration. Correcting a decision leaves recovery status, time, access, and other consequences to be checked separately. Before the observation period ends, the result is `unassessable`. Possible repairs include pausing recovery, acquiring evidence, reserving reassessment capacity, extending windows, and assigning correction and restoration to distinct owners.
-
-### 7.7 Illustrative fixed trace
-
-The synthetic trace fixes the case, starting aggregate evidence, access state, potential later evidence, process, resources, rules, and draws, and changes only the policy. Under impute and progress, the failed notice runs to the day-21 deadline; the model then imputes period values and progresses on day 22. Information first instead holds the case and requests records on day 1, receives period evidence on day 10, and records a supported outcome on day 15. The trace makes the aggregate-to-period transformation, policy-dependent permission, access failure, and deadline visible. It illustrates the event sequence rather than applying every protocol step. Recovery and restoration remain unassessed because they require additional records, rules, baselines, and observation periods.
+The output should report correction and restoration separately. Correcting a decision leaves recovery status, time, access, and other consequences to be checked. Before the observation period ends, the restoration result is `unassessable`. Possible repairs include pausing recovery, acquiring evidence, reserving reassessment capacity, extending windows, and assigning correction and restoration to distinct owners.
 
 ### 7.8 Governance interventions and transfer limits
 
-The protocol assigns four responsibilities for intervention. Each remains a proposal until evaluated.
+The protocol assigns four responsibilities for intervention. Owners evaluate each proposal against the recorded defect and tradeoffs.
 
-**Representation and interface owners** should preserve evidence state, provenance, and disputes. The controlled representation test shows that a representation setting can change routing and availability; it does not measure the cost of added interface complexity.
+**Representation and interface owners** should preserve evidence state, provenance, and disputes. The controlled representation test shows that a representation setting can change routing and availability. Owners should track interface complexity alongside those effects.
 
-**Information-service and policy owners** should use evidence acquisition, with holding where appropriate. U3 shows the bundle's modeled effect and its added interaction and agency-workload events, but cannot identify the contribution of each component. Changes to access and deadlines require separate tests.
+**Information-service and policy owners** should use evidence acquisition, with holding where appropriate. U3 shows the modeled bundle alongside its added interaction and agency-workload events. Owners should test assistance, retrieval, access, and deadlines separately before choosing the bundle.
 
-**Gate and operational owners** should preserve fail-closed timeout behavior when prerequisites remain unmet. Reserved staff capacity, metered arrivals, and priority scheduling are design proposals that still require evaluation for resource use, queue displacement, and unresolved holding.
+**Gate and operational owners** should preserve fail-closed timeout behavior when prerequisites remain unmet. Options such as reserved staff capacity, metered arrivals, and priority scheduling should be evaluated against resource use, queue displacement, and unresolved holding.
 
-**Recovery and restoration owners** should define when action pauses during a contest and how later consequences are repaired. The enhanced profile records a collector-referral condition but does not establish its enforcement. Preventing entry into recovery and restoring consequences after recovery are separate tasks.
+**Recovery and restoration owners** should define when action pauses during a contest and how later consequences are repaired. They should treat preventing entry into recovery and restoring consequences after recovery as separate tasks.
 
 For a current AI deployment, an organization can apply the procedure before rollout or before a material workflow change. First, run matched representations of the same output (with and without provenance, alternatives, disputes, or temporal detail) through the actual downstream rules. Then stress the resulting gate under expected and adverse load. Used before deployment, the procedure tests the formal mechanism in the current workflow.
 
@@ -435,9 +447,9 @@ The protocol has not been evaluated for practitioner performance, usability, ado
 
 When representation suppresses a material distinction, or period evidence remains unavailable, the critical question is what the workflow may newly do. Under the proposed standard, weaker evidence supports automatic progression only when the exact action survives every admissible refinement. Constraint, information acquisition, and restoration remain available when evaluated on their own terms.
 
-The controlled representation test shows how one hidden distinction can change routing and automatic availability. Robodebt shows why that distinction can matter: an annual total does not establish when income was earned, and a different fortnightly pattern with the same annual total can exclude a debt that averaging would permit. Under the study's specification, the averaging rule therefore fails F1. The claim concerns the rule, not any individual historical debt. Later notice and collector-referral safeguards may improve procedure without supplying the missing upstream evidence.
+The controlled representation test shows how one hidden distinction can change routing and automatic availability. Robodebt shows why that distinction can matter: an annual total does not establish when income was earned, and a different fortnightly pattern with the same annual total can exclude a debt that averaging would permit. Under the study's specification, the averaging rule therefore fails F1. Later notice and collector-referral safeguards may improve procedure while leaving the upstream permission defect in place.
 
-The simulation supplies the operational frequency that the rule and documents cannot. Across the designed grid, review missed its deadline for an average 47.6% of initiated cases, and fail-open review turned every miss into progression. Information-first handling reduced unresolved non-progression but added interaction and agency-workload events. Because the model ends before a response to the final evidence request and omits comparable final outcomes, it cannot rank the policies overall.
+The simulation supplies activation frequencies absent from the formal rule and historical documents. Across the designed grid, review missed its deadline for an average 47.6% of initiated cases, and fail-open review turned every miss into progression. Information-first handling reduced unresolved non-progression but added interaction and agency-workload events. These results show what happens when review capacity binds under fail-open and fail-closed rules, and how evidence acquisition changes where unresolved cases accumulate.
 
 Organizations considering AI-generated classifications, recommendations, summaries, or agent actions should test the workflow as well as the output. In a sandbox or test environment, they should compare matched representations that remove provenance, alternatives, disputes, or temporal detail from one arm and observe what downstream systems permit. They should then place the test review gate under realistic and adverse workload to see whether human control still binds the action.
 
