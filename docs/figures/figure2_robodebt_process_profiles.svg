@@ -34,8 +34,8 @@
     <text x="302.5" y="155" font-size="16" font-weight="700" text-anchor="middle" fill="#17212B">Send discrepancy notice</text>
     <text x="302.5" y="197" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">Reminder after 14 days; due date in reminder (day 21)</text>
     <polygon points="302.5,218 385,244 302.5,270 220,244" fill="#FFFFFF" stroke="#2563A6" stroke-width="2"/>
-    <text x="302.5" y="240" font-size="16" font-weight="700" text-anchor="middle" fill="#17212B">Response by</text>
-    <text x="302.5" y="258" font-size="16" font-weight="700" text-anchor="middle" fill="#17212B">due date?</text>
+    <text x="302.5" y="239" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">Response by</text>
+    <text x="302.5" y="254" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">due date?</text>
     <text x="167.5" y="294" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">Recipient supplies or corrects</text>
     <text x="167.5" y="313" font-size="15" text-anchor="middle" fill="#52606D">pay periods and evidence</text>
     <text x="435" y="294" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">Average ATO earnings</text>
@@ -76,12 +76,14 @@
     <text x="897.5" y="113" font-size="16" font-weight="700" text-anchor="middle" fill="#17212B">Matched discrepancy candidate</text>
     <text x="897.5" y="150" font-size="16" font-weight="700" text-anchor="middle" fill="#17212B">Clearer notice and direct-code access</text>
     <text x="897.5" y="168" font-size="14" text-anchor="middle" fill="#52606D">registered initial/first reminder; phone after second</text>
-    <polygon points="897.5,184 980,207 897.5,230 815,207" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="2"/>
-    <text x="897.5" y="203" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">Response within</text>
-    <text x="897.5" y="220" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">28 days of receipt?</text>
-    <polygon points="897.5,238 995,264 897.5,290 800,264" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="2"/>
-    <text x="897.5" y="260" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">Dispute, complexity, or</text>
-    <text x="897.5" y="278" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">record-access problem?</text>
+    <polygon points="897.5,182 997.5,207 897.5,232 797.5,207" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="2"/>
+    <text x="897.5" y="197" font-size="14.5" font-weight="700" text-anchor="middle" fill="#17212B">Response</text>
+    <text x="897.5" y="209" font-size="14.5" font-weight="700" text-anchor="middle" fill="#17212B">within 28 days</text>
+    <text x="897.5" y="221" font-size="14.5" font-weight="700" text-anchor="middle" fill="#17212B">of receipt?</text>
+    <polygon points="897.5,238 1007.5,264 897.5,290 787.5,264" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="2"/>
+    <text x="897.5" y="254" font-size="14.5" font-weight="700" text-anchor="middle" fill="#17212B">Dispute,</text>
+    <text x="897.5" y="266" font-size="14.5" font-weight="700" text-anchor="middle" fill="#17212B">complexity, or</text>
+    <text x="897.5" y="278" font-size="14.5" font-weight="700" text-anchor="middle" fill="#17212B">access issue?</text>
     <text x="762.5" y="313" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">Configured manual route</text>
     <text x="762.5" y="332" font-size="15" text-anchor="middle" fill="#52606D">not proof of effective review</text>
     <text x="1032.5" y="313" font-size="15" font-weight="700" text-anchor="middle" fill="#17212B">Continue evidence entry</text>
@@ -94,25 +96,25 @@
     <g stroke="#2E7D5B" stroke-width="2.4" fill="none" marker-end="url(#arrowGreen)">
       <line x1="897.5" y1="124" x2="897.5" y2="128"/>
       <line x1="897.5" y1="174" x2="897.5" y2="181"/>
-      <line x1="897.5" y1="230" x2="897.5" y2="235"/>
-      <path d="M 800 264 H 762.5 V 290"/>
-      <path d="M 995 264 H 1032.5 V 290"/>
+      <line x1="897.5" y1="232" x2="897.5" y2="235"/>
+      <path d="M 787.5 264 H 762.5 V 290"/>
+      <path d="M 1007.5 264 H 1032.5 V 290"/>
       <path d="M 762.5 340 V 346 H 897.5 V 348"/>
       <path d="M 1032.5 340 V 346 H 897.5 V 348"/>
       <line x1="897.5" y1="386" x2="897.5" y2="390"/>
       <line x1="897.5" y1="428" x2="897.5" y2="432"/>
       <line x1="897.5" y1="470" x2="897.5" y2="474"/>
       <line x1="897.5" y1="512" x2="897.5" y2="516"/>
-      <path d="M 980 207 H 1145 V 453 H 1129"/>
+      <path d="M 997.5 207 H 1145 V 453 H 1129"/>
     </g>
-    <text x="786" y="198" font-size="15" font-weight="700" fill="#2E7D5B">yes</text>
-    <text x="1000" y="198" font-size="15" font-weight="700" fill="#2E7D5B">no</text>
+    <text x="770" y="198" font-size="15" font-weight="700" fill="#2E7D5B">yes</text>
+    <text x="1010" y="198" font-size="15" font-weight="700" fill="#2E7D5B">no</text>
     <rect x="997" y="210" width="142" height="46" rx="5" fill="#F8FAFC"/>
     <text x="1134" y="222" font-size="11.5" text-anchor="end" fill="#52606D">after reminders</text>
     <text x="1134" y="237" font-size="11.5" text-anchor="end" fill="#52606D">and phone attempt,</text>
     <text x="1134" y="252" font-size="11.5" font-weight="700" text-anchor="end" fill="#17212B">ATO data may apply</text>
     <text x="748" y="254" font-size="15" font-weight="700" fill="#2E7D5B">yes</text>
-    <text x="974" y="286" font-size="15" font-weight="700" fill="#2E7D5B">no</text>
+    <text x="1012" y="286" font-size="15" font-weight="700" fill="#2E7D5B">no</text>
   </g>
 
   <rect x="25" y="590" width="1150" height="95" rx="12" fill="#FFF8EF" stroke="#C56A11" stroke-width="2" stroke-dasharray="8 6"/>
